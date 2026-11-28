@@ -104,7 +104,7 @@ export const HeroCard = () => {
 				<p className="mt-4 text-body text-text-primary/85 lg:mt-6 lg:text-xl">
 					{me.elevator}
 				</p>
-				{featuredAward && (
+				{/* {featuredAward && (
 					<a
 						href="#projects"
 						className="mt-3 text-sm font-medium text-accent underline decoration-accent/50 underline-offset-4"
@@ -112,7 +112,7 @@ export const HeroCard = () => {
 						{featuredAward.project} won {featuredAward.name.toLowerCase()} at{" "}
 						{featuredAward.hackathon}.
 					</a>
-				)}
+				)} */}
 			</div>
 		</Card>
 	);

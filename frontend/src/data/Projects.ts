@@ -15,7 +15,7 @@ export const projects: Project[] = [
 		summary:
 			"A mobile health journal for keeping track of prescriptions and conversations with doctors.",
 		status: "Completed",
-		context: "Axxess Hackathon 2023",
+		context: "Axxess Hackathon",
 		highlights: [
 			"Record consultations and turn them into readable summaries.",
 			"Translate care instructions across more than 40 languages.",
@@ -50,7 +50,7 @@ export const projects: Project[] = [
 		summary:
 			"A study tool that turns textbooks and research papers into interactive learning trees.",
 		status: "Completed",
-		context: "HackPrinceton 2023",
+		context: "HackPrinceton",
 		highlights: [
 			"Explore linked concepts and mark topics as learned.",
 			"Ask an AI tutor questions about the uploaded material.",
@@ -72,7 +72,7 @@ export const projects: Project[] = [
 		summary:
 			"A mobile planner that helps people schedule everyday tasks when their environmental impact is lower.",
 		status: "Completed",
-		context: "HackRice 2023",
+		context: "HackRice",
 		highlights: [
 			"Create plans by voice and review upcoming tasks on a dashboard.",
 			"Earn points for meeting personal sustainability goals.",
@@ -93,7 +93,7 @@ export const projects: Project[] = [
 		summary:
 			"A voice assistant that helps drivers anticipate vehicle maintenance using their driving data.",
 		status: "Completed",
-		context: "HackUTA 2023",
+		context: "HackUTA",
 		highlights: [
 			"Estimate when maintenance is due and send personalized SMS reminders.",
 			"Call a voice hotline to ask questions about upcoming service.",
@@ -114,7 +114,7 @@ export const projects: Project[] = [
 		summary:
 			"A real estate map for exploring investment properties and estimating their value.",
 		status: "Completed",
-		context: "WEHack 2023",
+		context: "WEHack",
 		highlights: [
 			"Explore recommended properties on Google Maps.",
 			"Enter a property's details to get a valuation from a custom machine learning model.",

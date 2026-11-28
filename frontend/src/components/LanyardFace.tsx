@@ -12,13 +12,7 @@ interface LanyardFaceProps {
 	) => void;
 }
 
-export const LanyardFace = ({
-	side,
-	aspectRatio,
-	textureWidth,
-	children,
-	onCapture,
-}: LanyardFaceProps) => {
+export const LanyardFace = (props: LanyardFaceProps) => {
 	const faceRef = useRef<HTMLDivElement>(null);
 
 	useEffect(() => {
@@ -44,15 +38,15 @@ export const LanyardFace = ({
 						return;
 					}
 					const canvas = await toCanvas(face, {
-						pixelRatio: textureWidth / face.clientWidth,
+						pixelRatio: props.textureWidth / face.clientWidth,
 					});
 					if (current === revision) {
-						onCapture(side, canvas);
+						props.onCapture(props.side, canvas);
 					}
 				} catch {
 					if (current === revision) {
 						// Use the face's image or card color if its content can't be captured.
-						onCapture(side, null);
+						props.onCapture(props.side, null);
 					}
 				}
 			});
@@ -70,9 +64,9 @@ export const LanyardFace = ({
 			++revision;
 			observer.disconnect();
 			cancelAnimationFrame(frame);
-			onCapture(side, null);
+			props.onCapture(props.side, null);
 		};
-	}, [side, textureWidth, onCapture]);
+	}, [props.side, props.textureWidth, props.onCapture]);
 
 	return (
 		<div
@@ -82,10 +76,10 @@ export const LanyardFace = ({
 		>
 			<div
 				ref={faceRef}
-				style={{ aspectRatio }}
+				style={{ aspectRatio: props.aspectRatio }}
 				className="w-full overflow-hidden"
 			>
-				{children}
+				{props.children}
 			</div>
 		</div>
 	);

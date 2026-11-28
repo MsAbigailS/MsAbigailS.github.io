@@ -1,35 +1,57 @@
 import type { ReactNode } from "react";
 import AnimatedContent from "@/components/AnimatedContent.tsx";
 
-interface SectionProps {
+interface SectionItemProps {
 	readonly children: ReactNode;
-	readonly title?: string;
-	readonly subtitle?: string;
-	readonly animateOpacity?: boolean;
+	readonly className?: string;
 }
 
-export const Section = (props: SectionProps) => (
+export const SectionItem = (props: SectionItemProps) => (
 	<AnimatedContent
-		className="mt-[clamp(2rem,4.4vw,4.125rem)] grid gap-section"
+		className={props.className}
 		distance={120}
-		direction="vertical"
 		duration={1.6}
-		animateOpacity={props.animateOpacity}
+		animateOpacity={false}
 		ease="elastic.out(1, 0.55)"
-		blur={0}
 		stagger={0.08}
-		threshold={0.1}
-		container={undefined}
-		onStart={undefined}
-		onComplete={undefined}
-		onDisappearanceComplete={undefined}
-		style={undefined}
 		once={false}
 	>
-		<section className="grid gap-5 lg:gap-7">
-			<h2 className="tech-title text-accent text-sm">{props.subtitle}</h2>
-			<h2 className="title text-text-primary text-4xl">{props.title}</h2>
-			{props.children}
-		</section>
+		{props.children}
 	</AnimatedContent>
+);
+
+interface SectionProps {
+	readonly children: ReactNode;
+	readonly id: string;
+	readonly title: string;
+	readonly subtitle: string;
+	readonly index?: number;
+}
+
+const formatSubtitle = (subtitle: string, num: number) =>
+	`${num.toString().padStart(2, "0")} / ${subtitle}`;
+
+export const Section = (props: SectionProps) => (
+	<section
+		id={props.id}
+		aria-labelledby={`${props.id}-heading`}
+		className="mt-[clamp(2rem,4.4vw,4.125rem)] grid gap-5 lg:gap-7"
+	>
+		<SectionItem>
+			<p className="tech-title text-accent text-sm">
+				{props.index
+					? formatSubtitle(props.subtitle, props.index)
+					: props.subtitle}
+			</p>
+		</SectionItem>
+		<SectionItem>
+			<h2
+				id={`${props.id}-heading`}
+				className="title text-text-primary text-4xl"
+			>
+				{props.title}
+			</h2>
+		</SectionItem>
+		{props.children}
+	</section>
 );

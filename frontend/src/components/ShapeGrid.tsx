@@ -412,33 +412,10 @@ const traceCell = (
 	}
 };
 
-export default function ShapeGrid({
-	shape = "square",
-	cellSize = 40,
-	lineWidth = 1,
-	direction = "diagonal",
-	speed = 0.5,
-	lineColor = "#2a2734",
-	hoverColor = "#ffffff",
-	hoverFillColor,
-	fillOpacity = 0.15,
-	rainbow = false,
-	tiltX = 0,
-	tiltY = 0,
-	radius = 1.5,
-	trail = 0.6,
-	glow = 0.35,
-	twinkle = 0,
-	fade = 1,
-	clickCascade = true,
-	intro = true,
-	opacity = 1,
-	backgroundColor = "transparent",
-	paused = false,
-	dpr,
-	className = "",
-	style,
-}: ShapeGridProps) {
+export default function ShapeGrid(props: ShapeGridProps) {
+	const shape = props.shape ?? "square";
+	const direction = props.direction ?? "diagonal";
+	const hoverColor = props.hoverColor ?? "#ffffff";
 	const containerRef = useRef<HTMLDivElement>(null);
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 	const engineRef = useRef<Engine | null>(null);
@@ -446,26 +423,26 @@ export default function ShapeGrid({
 
 	settingsRef.current = {
 		shape: SHAPES.includes(shape) ? shape : "square",
-		cellSize: Math.max(8, cellSize),
-		lineWidth: Math.max(0.25, lineWidth),
+		cellSize: Math.max(8, props.cellSize ?? 40),
+		lineWidth: Math.max(0.25, props.lineWidth ?? 1),
 		direction: DIRECTIONS[direction] ? direction : "diagonal",
-		speed: Math.max(0, speed),
-		lineColor,
+		speed: Math.max(0, props.speed ?? 0.5),
+		lineColor: props.lineColor ?? "#2a2734",
 		hoverColor,
-		hoverFillColor: hoverFillColor ?? hoverColor,
-		fillOpacity: clamp(fillOpacity, 0, 1),
-		rainbow,
+		hoverFillColor: props.hoverFillColor ?? hoverColor,
+		fillOpacity: clamp(props.fillOpacity ?? 0.15, 0, 1),
+		rainbow: props.rainbow ?? false,
 		tone: clamp(lightnessOf(hoverColor), 0.45, 0.68),
-		tiltX: clamp(tiltX, -70, 70),
-		tiltY: clamp(tiltY, -70, 70),
-		radius: Math.max(0, radius),
-		trail: Math.max(0.05, trail),
-		glow: clamp(glow, 0, 1),
-		twinkle: clamp(twinkle, 0, 1),
-		clickCascade,
-		intro,
-		paused,
-		dpr,
+		tiltX: clamp(props.tiltX ?? 0, -70, 70),
+		tiltY: clamp(props.tiltY ?? 0, -70, 70),
+		radius: Math.max(0, props.radius ?? 1.5),
+		trail: Math.max(0.05, props.trail ?? 0.6),
+		glow: clamp(props.glow ?? 0.35, 0, 1),
+		twinkle: clamp(props.twinkle ?? 0, 0, 1),
+		clickCascade: props.clickCascade ?? true,
+		intro: props.intro ?? true,
+		paused: props.paused ?? false,
+		dpr: props.dpr,
 	};
 
 	useEffect(() => {
@@ -963,15 +940,15 @@ export default function ShapeGrid({
 		engineRef.current?.redraw();
 	});
 
-	const mask = fadeMask(clamp(fade, 0, 1));
+	const mask = fadeMask(clamp(props.fade ?? 1, 0, 1));
 
 	return (
 		<div
 			ref={containerRef}
-			className={`relative h-full w-full overflow-hidden ${className}`.trim()}
+			className={`relative h-full w-full overflow-hidden ${props.className ?? ""}`.trim()}
 			style={{
-				opacity: clamp(opacity, 0, 1),
-				backgroundColor,
+				opacity: clamp(props.opacity ?? 1, 0, 1),
+				backgroundColor: props.backgroundColor ?? "transparent",
 				...(mask === "none"
 					? null
 					: {
@@ -980,7 +957,7 @@ export default function ShapeGrid({
 							maskComposite: "intersect",
 							WebkitMaskComposite: "source-in",
 						}),
-				...style,
+				...props.style,
 			}}
 		>
 			<canvas

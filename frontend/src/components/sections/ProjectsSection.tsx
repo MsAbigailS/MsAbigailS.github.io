@@ -1,19 +1,23 @@
 import { ProjectCard } from "@/components/projects/ProjectCard.tsx";
-import { Section } from "@/components/sections/Section.tsx";
+import { Section, SectionItem } from "@/components/sections/Section.tsx";
 import { useProjects } from "@/hooks/useProjects.tsx";
+import { Button } from "@/components/Button.tsx";
 
-export const ProjectsSection = () => {
-	const projects = useProjects();
+export const ProjectsSection = (props: {index: number}) => {
+	const { projects } = useProjects({ filter: "" });
 
 	return (
 		<Section
+			id="projects"
 			title="Selected Engineering Projects"
 			subtitle="Featured Projects"
-			animateOpacity={false}
+			index={props.index}
 		>
 			<div className="grid gap-6 lg:grid-cols-2">
 				{projects.map((project) => (
-					<ProjectCard key={project.title} project={project} />
+					<SectionItem key={project.title} className="grid min-w-0">
+						<ProjectCard project={project} />
+					</SectionItem>
 				))}
 			</div>
 		</Section>

@@ -6,8 +6,10 @@ import { HackathonSection } from "@/components/sections/HackathonSection.tsx";
 import { Hero } from "@/components/sections/Hero.tsx";
 import { ProjectsSection } from "@/components/sections/ProjectsSection.tsx";
 import ShapeGrid from "./components/ShapeGrid.tsx";
+import type { JSX } from "react/jsx-runtime";
 
 export function App() {
+
 	return (
 		<div className="isolate flex min-h-dvh flex-col">
 			<div
@@ -41,9 +43,9 @@ export function App() {
 				<div className="mt-12">
 					<Hero />
 				</div>
-				<ExperienceSection />
-				<ProjectsSection />
-				<HackathonSection />
+				<ExperienceSection index={1}/>
+				<ProjectsSection index={2}/>
+				<HackathonSection index={3}/>
 			</div>
 			<Footer />
 		</div>

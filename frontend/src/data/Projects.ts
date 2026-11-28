@@ -11,6 +11,20 @@ export interface Project {
 
 export const projects: Project[] = [
 	{
+		title: "MedMate",
+		summary:
+			"A mobile health journal for keeping track of prescriptions and conversations with doctors.",
+		status: "Completed",
+		context: "Axxess Hackathon 2023",
+		highlights: [
+			"Record consultations and turn them into readable summaries.",
+			"Translate care instructions across more than 40 languages.",
+		],
+		techstack: ["React Native", "Python", "Flask", "GPT"],
+		repositoryUrl: "https://github.com/NicholasZolton/AxxessHackathonApp2023",
+		showcaseUrl: "https://devpost.com/software/healai-v7o852",
+	},
+	{
 		title: "Job Application Tracker",
 		summary:
 			"A dashboard for tracking job applications throughout a job search.",
@@ -30,20 +44,6 @@ export const projects: Project[] = [
 			"Figma",
 		],
 		repositoryUrl: "https://github.com/MsAbigailS/JobTracker",
-	},
-	{
-		title: "MedMate",
-		summary:
-			"A mobile health journal for keeping track of prescriptions and conversations with doctors.",
-		status: "Completed",
-		context: "Axxess Hackathon 2023",
-		highlights: [
-			"Record consultations and turn them into readable summaries.",
-			"Translate care instructions across more than 40 languages.",
-		],
-		techstack: ["React Native", "Python", "Flask", "GPT"],
-		repositoryUrl: "https://github.com/NicholasZolton/AxxessHackathonApp2023",
-		showcaseUrl: "https://devpost.com/software/healai-v7o852",
 	},
 	{
 		title: "Redwood",

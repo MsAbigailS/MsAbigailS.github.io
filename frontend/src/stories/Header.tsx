@@ -14,12 +14,7 @@ export interface HeaderProps {
 	onCreateAccount?: () => void;
 }
 
-export const Header = ({
-	user,
-	onLogin,
-	onLogout,
-	onCreateAccount,
-}: HeaderProps) => (
+export const Header = (props: HeaderProps) => (
 	<header>
 		<div className="storybook-header">
 			<div>
@@ -48,20 +43,20 @@ export const Header = ({
 				<h1>Acme</h1>
 			</div>
 			<div>
-				{user ? (
+				{props.user ? (
 					<>
 						<span className="welcome">
-							Welcome, <b>{user.name}</b>!
+							Welcome, <b>{props.user.name}</b>!
 						</span>
-						<Button size="small" onClick={onLogout} label="Log out" />
+						<Button size="small" onClick={props.onLogout} label="Log out" />
 					</>
 				) : (
 					<>
-						<Button size="small" onClick={onLogin} label="Log in" />
+						<Button size="small" onClick={props.onLogin} label="Log in" />
 						<Button
 							primary={true}
 							size="small"
-							onClick={onCreateAccount}
+							onClick={props.onCreateAccount}
 							label="Sign up"
 						/>
 					</>

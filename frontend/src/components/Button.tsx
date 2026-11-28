@@ -1,5 +1,10 @@
 import { LoaderCircle, type LucideIcon } from "lucide-react";
-import type { ComponentProps, MouseEventHandler } from "react";
+import {
+	type ComponentProps,
+	isValidElement,
+	type MouseEventHandler,
+	type ReactElement,
+} from "react";
 import SpecularButton from "@/components/SpecularButton.tsx";
 import { Button as StyledButton } from "@/components/ui/button.tsx";
 
@@ -18,7 +23,7 @@ export type ButtonVariant =
 export interface ButtonProps {
 	label: string;
 	aria: string;
-	icon?: LucideIcon;
+	icon?: LucideIcon | ReactElement;
 	variant?: ButtonVariant;
 	size?: "sm" | "md" | "lg";
 	onClick?: MouseEventHandler<HTMLButtonElement>;
@@ -26,34 +31,34 @@ export interface ButtonProps {
 	isDisabled?: boolean;
 }
 
-export function Button({
-	label,
-	icon,
-	variant = "default",
-	size = "lg",
-	onClick,
-	isLoading = false,
-	isDisabled = false,
-	aria,
-}: ButtonProps) {
-	const Icon = isLoading ? LoaderCircle : icon;
+export function Button(props: ButtonProps) {
+	const variant = props.variant ?? "default";
+	const size = props.size ?? "lg";
+	const isLoading = props.isLoading ?? false;
+	const Icon = isLoading ? LoaderCircle : props.icon;
+	let iconElement: ReactElement | undefined;
+	if (isValidElement(Icon)) {
+		iconElement = Icon;
+	} else if (Icon) {
+		iconElement = (
+			<Icon
+				aria-hidden="true"
+				className={isLoading ? "motion-safe:animate-spin" : undefined}
+				data-icon="inline-start"
+				size="1em"
+			/>
+		);
+	}
 	const content = (
 		<>
-			{Icon ? (
-				<Icon
-					aria-hidden="true"
-					className={isLoading ? "motion-safe:animate-spin" : undefined}
-					data-icon="inline-start"
-					size="1em"
-				/>
-			) : null}
-			{label}
+			{iconElement}
+			{props.label}
 		</>
 	);
 	const buttonProps = {
 		"aria-busy": isLoading || undefined,
-		disabled: isDisabled || isLoading,
-		onClick,
+		disabled: (props.isDisabled ?? false) || isLoading,
+		onClick: props.onClick,
 	};
 
 	if (variant === "default" || variant === "accent") {
@@ -68,7 +73,7 @@ export function Button({
 				shineFade={22}
 				thickness={1}
 				glow={0}
-				aria-label={aria}
+				aria-label={props.aria}
 			>
 				{content}
 			</SpecularButton>
@@ -81,7 +86,7 @@ export function Button({
 			type="button"
 			variant={variant}
 			size={size === "md" ? "default" : size}
-			aria-label={aria}
+			aria-label={props.aria}
 		>
 			{content}
 		</StyledButton>

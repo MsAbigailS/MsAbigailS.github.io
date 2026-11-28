@@ -1,9 +1,4 @@
-import {
-	BriefcaseBusiness,
-	Copy,
-	GitFork,
-	type LucideIcon,
-} from "lucide-react";
+import { BriefcaseBusiness, GitFork, type LucideIcon } from "lucide-react";
 import type { ButtonVariant } from "@/components/Button.tsx";
 import type { Link } from "@/types/Link.ts";
 
@@ -30,14 +25,6 @@ export const socials: Social[] = [
 		link: {
 			url: "https://www.linkedin.com/in/abigail-smith-computer-science",
 			anchor: "LinkedIn",
-		},
-	},
-	{
-		name: "Copy Email",
-		icon: Copy,
-		link: {
-			url: "ABC",
-			anchor: "Copy Email",
 		},
 	},
 ];

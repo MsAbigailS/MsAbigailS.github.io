@@ -1,5 +1,6 @@
 "use client";
 
+import { omitProps } from "@/lib/omitProps.ts";
 import type React from "react";
 import { useEffect, useRef } from "react";
 
@@ -90,44 +91,29 @@ const falloff = (color: string, softness: number) => {
 const CARD =
 	"relative isolate overflow-hidden rounded-3xl p-8 [background-color:var(--spotlight-card-surface)] [box-shadow:var(--spotlight-card-shadow)]";
 
-const SpotlightCard = ({
-	children,
-	className = "",
-	style,
-	spotlightColor,
-	intensity = 0.15,
-	spotlightSize = 240,
-	softness = 0.7,
-	shape = "circle",
-	borderGlow = 0.6,
-	proximity = 80,
-	smoothing = 0.3,
-	ambient = false,
-	flare = true,
-	grain = 0,
-	theme = "dark",
-	...rest
-}: SpotlightCardProps) => {
+const SpotlightCard = (props: SpotlightCardProps) => {
+	const className = props.className ?? "";
+	const shape = props.shape ?? "circle";
 	const rootRef = useRef<HTMLDivElement>(null);
 	const lightRef = useRef<HTMLSpanElement>(null);
 	const grainRef = useRef<HTMLSpanElement>(null);
 	const edgeRef = useRef<HTMLSpanElement>(null);
 	const wakeRef = useRef<(() => void) | null>(null);
-	const palette = THEMES[theme] ?? THEMES.dark;
-	const color = spotlightColor ?? palette.light;
+	const palette = THEMES[props.theme ?? "dark"] ?? THEMES.dark;
+	const color = props.spotlightColor ?? palette.light;
 	const form = SHAPES.includes(shape) ? shape : "circle";
 	const settings: Settings = {
 		shape: form,
-		fill: falloff(color, softness),
+		fill: falloff(color, props.softness ?? 0.7),
 		edge: falloff(color, 1),
-		size: Math.max(20, spotlightSize),
-		intensity: clamp(intensity, 0, 1) * palette.fill,
-		borderGlow: clamp(borderGlow, 0, 1) * palette.edge,
-		proximity: Math.max(0, proximity),
-		smoothing: clamp(smoothing, 0, 1),
-		ambient,
-		flare,
-		grain: clamp(grain, 0, 1),
+		size: Math.max(20, props.spotlightSize ?? 240),
+		intensity: clamp(props.intensity ?? 0.15, 0, 1) * palette.fill,
+		borderGlow: clamp(props.borderGlow ?? 0.6, 0, 1) * palette.edge,
+		proximity: Math.max(0, props.proximity ?? 80),
+		smoothing: clamp(props.smoothing ?? 0.3, 0, 1),
+		ambient: props.ambient ?? false,
+		flare: props.flare ?? true,
+		grain: clamp(props.grain ?? 0, 0, 1),
 	};
 	const settingsRef = useRef(settings);
 	settingsRef.current = settings;
@@ -367,19 +353,35 @@ const SpotlightCard = ({
 		};
 	}, []);
 
+	const divProps = omitProps(
+		props,
+		"spotlightColor",
+		"intensity",
+		"spotlightSize",
+		"softness",
+		"shape",
+		"borderGlow",
+		"proximity",
+		"smoothing",
+		"ambient",
+		"flare",
+		"grain",
+		"theme",
+	);
+
 	return (
 		<div
 			ref={rootRef}
+			{...divProps}
 			className={`${CARD}${className ? ` ${className}` : ""}`}
 			style={
 				{
 					"--spotlight-card-surface": palette.surface,
 					"--spotlight-card-border": palette.border,
 					"--spotlight-card-shadow": palette.shadow,
-					...style,
+					...props.style,
 				} as React.CSSProperties
 			}
-			{...rest}
 		>
 			<span
 				ref={lightRef}
@@ -392,7 +394,7 @@ const SpotlightCard = ({
 				style={{ backgroundImage: NOISE }}
 				aria-hidden="true"
 			/>
-			{children}
+			{props.children}
 			<span
 				className="pointer-events-none absolute inset-0 z-[1] rounded-[inherit] p-px [background:var(--spotlight-card-border)] [-webkit-mask:linear-gradient(#000_0_0)_content-box,linear-gradient(#000_0_0)] [-webkit-mask-composite:xor] [mask:linear-gradient(#000_0_0)_content-box_exclude,linear-gradient(#000_0_0)]"
 				aria-hidden="true"

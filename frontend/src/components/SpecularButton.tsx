@@ -1,5 +1,6 @@
 "use client";
 
+import { omitProps } from "@/lib/omitProps.ts";
 import {
 	type ButtonHTMLAttributes,
 	type CSSProperties,
@@ -234,50 +235,29 @@ const link = (gl: WebGL2RenderingContext) => {
 	return null;
 };
 
-const SpecularButton = ({
-	children = "Get Started",
-	size = "lg",
-	radius = 18,
-	tint = "#ffffff",
-	tintOpacity = 0.04,
-	blur = 0,
-	textColor = "#f5f5f5",
-	lineColor = "#ffffff",
-	baseColor = "#525252",
-	intensity = 1,
-	idleIntensity = 0.35,
-	shineSize = 10,
-	shineFade = 34,
-	thickness = 1.2,
-	glow = 1,
-	speed = 0.35,
-	followMouse = true,
-	proximity = 250,
-	autoAnimate = false,
-	disabled = false,
-	onClick,
-	className = "",
-	type = "button",
-	style,
-	...rest
-}: SpecularButtonProps) => {
+const SpecularButton = (props: SpecularButtonProps) => {
+	const children =
+		props.children === undefined ? "Get Started" : props.children;
+	const radius = props.radius ?? 18;
+	const disabled = props.disabled ?? false;
+	const className = props.className ?? "";
 	const buttonRef = useRef<HTMLButtonElement>(null);
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 	const wakeRef = useRef<(() => void) | null>(null);
 	const settings: Settings = {
 		radius: Math.max(0, radius),
-		lineColor: String(lineColor),
-		baseColor: String(baseColor),
-		intensity: Math.max(0, intensity),
-		idleIntensity: clamp(idleIntensity, 0, 1),
-		shineSize: Math.max(0, shineSize),
-		shineFade: Math.max(0, shineFade),
-		thickness: Math.max(0, thickness),
-		glow: Math.max(0, glow),
-		speed,
-		followMouse,
-		proximity: Math.max(1, proximity),
-		autoAnimate,
+		lineColor: String(props.lineColor ?? "#ffffff"),
+		baseColor: String(props.baseColor ?? "#525252"),
+		intensity: Math.max(0, props.intensity ?? 1),
+		idleIntensity: clamp(props.idleIntensity ?? 0.35, 0, 1),
+		shineSize: Math.max(0, props.shineSize ?? 10),
+		shineFade: Math.max(0, props.shineFade ?? 34),
+		thickness: Math.max(0, props.thickness ?? 1.2),
+		glow: Math.max(0, props.glow ?? 1),
+		speed: props.speed ?? 0.35,
+		followMouse: props.followMouse ?? true,
+		proximity: Math.max(1, props.proximity ?? 250),
+		autoAnimate: props.autoAnimate ?? false,
 		disabled,
 	};
 	const settingsRef = useRef(settings);
@@ -560,24 +540,45 @@ const SpecularButton = ({
 		wakeRef.current?.();
 	});
 
+	const buttonProps = omitProps(
+		props,
+		"size",
+		"radius",
+		"tint",
+		"tintOpacity",
+		"blur",
+		"textColor",
+		"lineColor",
+		"baseColor",
+		"intensity",
+		"idleIntensity",
+		"shineSize",
+		"shineFade",
+		"thickness",
+		"glow",
+		"speed",
+		"followMouse",
+		"proximity",
+		"autoAnimate",
+	);
+
 	return (
 		<button
 			ref={buttonRef}
-			type={type}
+			{...buttonProps}
+			type={props.type ?? "button"}
 			disabled={disabled}
-			onClick={onClick}
-			className={`${BUTTON} ${SIZES[size] ?? SIZES.lg}${className ? ` ${className}` : ""}`}
+			className={`${BUTTON} ${SIZES[(props.size ?? "lg")] ?? SIZES.lg}${className ? ` ${className}` : ""}`}
 			style={
 				{
 					"--sb-radius": `${radius}px`,
-					"--sb-tint": tint,
-					"--sb-tint-opacity": tintOpacity,
-					"--sb-blur": `${blur}px`,
-					"--sb-text-color": textColor,
-					...style,
+					"--sb-tint": props.tint ?? "#ffffff",
+					"--sb-tint-opacity": props.tintOpacity ?? 0.04,
+					"--sb-blur": `${props.blur ?? 0}px`,
+					"--sb-text-color": props.textColor ?? "#f5f5f5",
+					...props.style,
 				} as CSSProperties
 			}
-			{...rest}
 		>
 			<canvas
 				ref={canvasRef}

@@ -1,8 +1,8 @@
-import { Rocket, Trophy } from "lucide-react";
-import type { ReactNode } from "react";
+import { useEffect, useState } from "react";
 import Lanyard from "@/components/Lanyard.tsx";
 import { Monogram } from "@/components/Monogram.tsx";
 import { useMe } from "@/hooks/useMe.tsx";
+import { useStats } from "@/hooks/useStats.tsx";
 
 const LanyardFront = (props: { readonly name: string }) => (
 	<div className="flex h-full flex-col items-center justify-center gap-5 bg-background-primary px-5 text-center text-text-primary">
@@ -11,21 +11,15 @@ const LanyardFront = (props: { readonly name: string }) => (
 	</div>
 );
 
-interface Stats {
-	readonly name: string;
-	readonly stat: string;
-	readonly icon: ReactNode;
-}
-
-const LanyardBack = (props: { stats: Stats[] }) => (
+const LanyardBack = (props: { stats: ReturnType<typeof useStats> }) => (
 	<div className="flex h-full flex-col items-center justify-center gap-3 bg-background-secondary px-5 text-center text-background-primary">
-		{props.stats.map((value) => (
+		{props.stats.stats.map((value) => (
 			<div
 				key={value.name}
 				className="w-full flex flex-row items-center justify-between bg-background-primary rounded-sm p-2 text-xs text-text-primary"
 			>
 				<div className="flex flex-row gap-2 items-center justify-start">
-					{value.icon}
+					<span className="text-accent">{value.icon}</span>
 					{value.name}
 				</div>
 				{value.stat}
@@ -35,19 +29,23 @@ const LanyardBack = (props: { stats: Stats[] }) => (
 );
 
 export const DynamicHero = () => {
+	const stats = useStats();
+	const [desktop, setDesktop] = useState(
+		() => window.matchMedia("(min-width: 48rem)").matches,
+	);
+	useEffect(() => {
+		const query = window.matchMedia("(min-width: 48rem)");
+		const update = () => setDesktop(query.matches);
+		query.addEventListener("change", update);
+		update();
+		return () => query.removeEventListener("change", update);
+	}, []);
 	const me: ReturnType<typeof useMe> = useMe();
 	return (
-		<div className="relative col-span-full row-start-1 h-[clamp(14rem,52vw,20rem)] md:col-span-4 md:col-start-9 md:h-auto">
+		<div className="relative h-[clamp(14rem,52vw,20rem)] md:h-auto">
 			<Lanyard
 				frontContent={<LanyardFront name={me.name} />}
-				backContent={
-					<LanyardBack
-						stats={[
-							{ name: "Hackathon Wins", stat: "Nx Winner", icon: <Trophy /> },
-							{ name: "Background", stat: "N Startups", icon: <Rocket /> },
-						]}
-					/>
-				}
+				backContent={<LanyardBack stats={stats} />}
 				imageFit="cover"
 				cardColor="#ffffff"
 				orientation="portrait"
@@ -64,7 +62,7 @@ export const DynamicHero = () => {
 				elasticity={0.25}
 				breeze={1}
 				interactive={true}
-				overlay={true}
+				overlay={desktop}
 				attachToPageTop={true}
 				intro={true}
 			/>

@@ -1,16 +1,16 @@
 import { ExperienceCard } from "@/components/experience/ExperienceCard.tsx";
-import { Section } from "@/components/sections/Section.tsx";
+import { Section, SectionItem } from "@/components/sections/Section.tsx";
 import { useExperiences } from "@/hooks/useExperience.tsx";
 
-export const ExperienceSection = () => {
+export const ExperienceSection = (props: {index?: number}) => {
 	const experiences: ReturnType<typeof useExperiences> = useExperiences();
 
 	return (
-		<Section title="Experience" subtitle="career" animateOpacity={false}>
+		<Section id="experience" title="Experience" subtitle="career" index={1}>
 			{experiences.experience.map((entry) => (
-				<Section key={entry.company.name}>
+				<SectionItem key={entry.company.name}>
 					<ExperienceCard experience={entry} />
-				</Section>
+				</SectionItem>
 			))}
 		</Section>
 	);

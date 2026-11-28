@@ -1,5 +1,6 @@
 interface Me {
 	readonly name: string;
+	readonly email: string;
 	readonly title: string;
 	readonly tag: string;
 	readonly elevator: string;
@@ -12,6 +13,7 @@ interface Me {
 
 export const me: Me = {
 	name: "Abigail Smith",
+	email: "testexample@email.com",
 	title: "Fullstack Engineer",
 	tag: "Open to collaborating",
 	elevator:

@@ -1,5 +1,6 @@
 "use client";
 
+import { omitProps } from "@/lib/omitProps.ts";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
@@ -73,48 +74,39 @@ const WIPES: Record<string, string> = {
 		"radial-gradient(farthest-corner at 50% 50%, #000 calc(var(--ac-wipe) * 140% - 40%), transparent calc(var(--ac-wipe) * 140%))",
 };
 
-const AnimatedContent = ({
-	children,
-	container,
-	distance = 100,
-	direction = "vertical",
-	reverse = false,
-	duration = 0.8,
-	ease = "power3.out",
-	initialOpacity = 0,
-	animateOpacity = true,
-	scale = 1,
-	blur = 0,
-	rotate = 0,
-	tilt = 0,
-	wipe = "none",
-	threshold = 0.1,
-	delay = 0,
-	stagger = 0,
-	staggerFrom = "start",
-	trigger = "scroll",
-	once = true,
-	scrub = false,
-	disappearAfter = 0,
-	disappearDuration = 0.5,
-	disappearEase = "power3.in",
-	onStart,
-	onComplete,
-	onDisappearanceComplete,
-	className = "",
-	style,
-	...props
-}: AnimatedContentProps) => {
+const AnimatedContent = (props: AnimatedContentProps) => {
+	const distance = props.distance ?? 100;
+	const direction = props.direction ?? "vertical";
+	const reverse = props.reverse ?? false;
+	const duration = props.duration ?? 0.8;
+	const ease = props.ease ?? "power3.out";
+	const initialOpacity = props.initialOpacity ?? 0;
+	const animateOpacity = props.animateOpacity ?? true;
+	const scale = props.scale ?? 1;
+	const blur = props.blur ?? 0;
+	const rotate = props.rotate ?? 0;
+	const tilt = props.tilt ?? 0;
+	const wipe = props.wipe ?? "none";
+	const threshold = props.threshold ?? 0.1;
+	const delay = props.delay ?? 0;
+	const stagger = props.stagger ?? 0;
+	const staggerFrom = props.staggerFrom ?? "start";
+	const trigger = props.trigger ?? "scroll";
+	const once = props.once ?? true;
+	const scrub = props.scrub ?? false;
+	const disappearAfter = props.disappearAfter ?? 0;
+	const disappearDuration = props.disappearDuration ?? 0.5;
+	const disappearEase = props.disappearEase ?? "power3.in";
 	const ref = useRef<HTMLDivElement>(null);
-	const callbacksRef = useRef({ onStart, onComplete, onDisappearanceComplete });
-	callbacksRef.current = { onStart, onComplete, onDisappearanceComplete };
+	const callbacksRef = useRef(props);
+	callbacksRef.current = props;
 
 	useIsomorphicLayoutEffect(() => {
 		const el = ref.current;
 		if (!el) return;
 
 		let scroller: Element | string | null =
-			container || document.getElementById("snap-main-container") || null;
+			props.container || document.getElementById("snap-main-container") || null;
 		if (typeof scroller === "string")
 			scroller = document.querySelector(scroller);
 
@@ -244,7 +236,7 @@ const AnimatedContent = ({
 
 		return () => ctx.revert();
 	}, [
-		container,
+		props.container,
 		distance,
 		direction,
 		reverse,
@@ -269,14 +261,43 @@ const AnimatedContent = ({
 		disappearEase,
 	]);
 
+	const divProps = omitProps(
+		props,
+		"container",
+		"distance",
+		"direction",
+		"reverse",
+		"duration",
+		"ease",
+		"initialOpacity",
+		"animateOpacity",
+		"scale",
+		"blur",
+		"rotate",
+		"tilt",
+		"wipe",
+		"threshold",
+		"delay",
+		"stagger",
+		"staggerFrom",
+		"trigger",
+		"once",
+		"scrub",
+		"disappearAfter",
+		"disappearDuration",
+		"disappearEase",
+		"onStart",
+		"onComplete",
+		"onDisappearanceComplete",
+	);
+
 	return (
 		<div
 			ref={ref}
-			className={["invisible", className].filter(Boolean).join(" ")}
-			style={style}
-			{...props}
+			{...divProps}
+			className={["invisible", props.className].filter(Boolean).join(" ")}
 		>
-			{children}
+			{props.children}
 		</div>
 	);
 };

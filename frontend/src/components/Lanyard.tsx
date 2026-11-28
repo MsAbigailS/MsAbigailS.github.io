@@ -207,11 +207,11 @@ const FACE_WIDTH = 1024;
 const FINISHES: Record<string, FinishLook> = {
 	glossy: {
 		roughness: 0.42,
-		metalness: 0,
-		clearcoat: 1,
-		clearcoatRoughness: 0.06,
+		metalness: 0.2,
+		clearcoat: 0.1,
+		clearcoatRoughness: 0.02,
 		foil: 0,
-		anisotropy: 0,
+		anisotropy: 0.5,
 	},
 	matte: {
 		roughness: 0.85,
@@ -1061,34 +1061,11 @@ const stepSimulation = (
 	sim.calm = energy < 2e-4 ? sim.calm + dt : 0;
 };
 
-const Lanyard = ({
-	frontContent,
-	backContent,
-	overlay = false,
-	attachToPageTop = false,
-	frontImage,
-	backImage,
-	imageFit = "cover",
-	cardColor = "#ffffff",
-	orientation = "portrait",
-	finish = "glossy",
-	cornerRadius = 0.3,
-	size = 0.6,
-	anchor = "center",
-	strapLength = 0.5,
-	strapImage,
-	strapColor = "#111111",
-	strapWidth = 0.65,
-	metal = "silver",
-	gravity = 1,
-	damping = 0.5,
-	elasticity = 0.5,
-	breeze = 0.5,
-	interactive = true,
-	intro = true,
-	className = "",
-	style,
-}: LanyardProps) => {
+const Lanyard = (props: LanyardProps) => {
+	const overlay = props.overlay ?? false;
+	const attachToPageTop = props.attachToPageTop ?? false;
+	const orientation = props.orientation ?? "portrait";
+	const interactive = props.interactive ?? true;
 	const containerRef = useRef<HTMLDivElement>(null);
 	const surfaceRef = useRef<HTMLDivElement>(null);
 	const hitAreaRef = useRef<SVGSVGElement>(null);
@@ -1110,26 +1087,26 @@ const Lanyard = ({
 	const applyRef = useRef<(() => void) | null>(null);
 
 	settingsRef.current = {
-		frontImage,
-		backImage,
-		imageFit: imageFit === "contain" ? "contain" : "cover",
-		cardColor,
+		frontImage: props.frontImage,
+		backImage: props.backImage,
+		imageFit: (props.imageFit ?? "cover") === "contain" ? "contain" : "cover",
+		cardColor: props.cardColor ?? "#ffffff",
 		orientation: orientation === "landscape" ? "landscape" : "portrait",
-		finish,
-		cornerRadius,
-		size,
-		anchor,
-		strapLength,
-		strapImage,
-		strapColor,
-		strapWidth,
-		metal,
-		gravity,
-		damping,
-		elasticity,
-		breeze,
+		finish: props.finish ?? "glossy",
+		cornerRadius: props.cornerRadius ?? 0.3,
+		size: props.size ?? 0.6,
+		anchor: props.anchor ?? "center",
+		strapLength: props.strapLength ?? 0.5,
+		strapImage: props.strapImage,
+		strapColor: props.strapColor ?? "#111111",
+		strapWidth: props.strapWidth ?? 0.65,
+		metal: props.metal ?? "silver",
+		gravity: props.gravity ?? 1,
+		damping: props.damping ?? 0.5,
+		elasticity: props.elasticity ?? 0.5,
+		breeze: props.breeze ?? 0.5,
 		interactive,
-		intro,
+		intro: props.intro ?? true,
 	};
 
 	useEffect(() => {
@@ -1923,27 +1900,27 @@ const Lanyard = ({
 	return (
 		<div
 			ref={containerRef}
-			className={`relative w-full h-full overflow-hidden ${className}`.trim()}
-			style={style}
+			className={`relative w-full h-full overflow-hidden ${props.className ?? ""}`.trim()}
+			style={props.style}
 		>
-			{frontContent != null && (
+			{props.frontContent != null && (
 				<LanyardFace
 					side="front"
 					aspectRatio={aspectRatio}
 					textureWidth={FACE_WIDTH}
 					onCapture={onCapture}
 				>
-					{frontContent}
+					{props.frontContent}
 				</LanyardFace>
 			)}
-			{backContent != null && (
+			{props.backContent != null && (
 				<LanyardFace
 					side="back"
 					aspectRatio={aspectRatio}
 					textureWidth={FACE_WIDTH}
 					onCapture={onCapture}
 				>
-					{backContent}
+					{props.backContent}
 				</LanyardFace>
 			)}
 			{overlay && typeof document !== "undefined"

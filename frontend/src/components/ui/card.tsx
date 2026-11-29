@@ -1,5 +1,5 @@
-import { omitProps } from "@/lib/omitProps.ts";
 import type * as React from "react";
+import { omitProps } from "@/lib/omitProps.ts";
 import { cn } from "@/lib/utils.ts";
 
 function Card(

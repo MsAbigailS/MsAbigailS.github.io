@@ -1,5 +1,5 @@
-import { omitProps } from "@/lib/omitProps.ts";
 import React from "react";
+import { omitProps } from "@/lib/omitProps.ts";
 
 import "./button.css";
 

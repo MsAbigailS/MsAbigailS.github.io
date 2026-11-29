@@ -85,11 +85,11 @@ const traditionalExperience: Experience[] = [
 				end: "Jan 2025",
 				impacts: [
 					"Developed weekly completions report, consolidating large-volume daily data from SQL Database to deliver actionable insights for the completions team",
-					"Developed and delivered the first merged Pioneer-Exxon completions report, validating early data migration and integration efforts across both organizations"
+					"Developed and delivered the first merged Pioneer-Exxon completions report, validating early data migration and integration efforts across both organizations",
 				],
-			}
-		]
-	}
+			},
+		],
+	},
 ];
 
 // todo: better name
@@ -100,5 +100,5 @@ interface Experiences {
 
 export const experiences: Experiences = {
 	startup: startupExperiences,
-	traditional: traditionalExperience
-}
+	traditional: traditionalExperience,
+};

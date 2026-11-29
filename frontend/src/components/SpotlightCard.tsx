@@ -1,8 +1,8 @@
 "use client";
 
-import { omitProps } from "@/lib/omitProps.ts";
 import type React from "react";
 import { useEffect, useRef } from "react";
+import { omitProps } from "@/lib/omitProps.ts";
 
 export type SpotlightShape = "circle" | "beam";
 

@@ -1,9 +1,9 @@
 "use client";
 
-import { omitProps } from "@/lib/omitProps.ts";
 import { Select as SelectPrimitive } from "@base-ui/react/select";
 import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from "lucide-react";
 import type * as React from "react";
+import { omitProps } from "@/lib/omitProps.ts";
 import { cn } from "@/lib/utils.ts";
 
 const Select = SelectPrimitive.Root;

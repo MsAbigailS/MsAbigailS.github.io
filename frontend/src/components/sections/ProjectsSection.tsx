@@ -1,9 +1,9 @@
+import { Button } from "@/components/Button.tsx";
 import { ProjectCard } from "@/components/projects/ProjectCard.tsx";
 import { Section, SectionItem } from "@/components/sections/Section.tsx";
 import { useProjects } from "@/hooks/useProjects.tsx";
-import { Button } from "@/components/Button.tsx";
 
-export const ProjectsSection = (props: {index: number}) => {
+export const ProjectsSection = (props: { index: number }) => {
 	const { projects } = useProjects({ filter: "" });
 
 	return (

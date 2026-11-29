@@ -16,10 +16,9 @@ const endMonth = (role: Experience["roles"][number] | undefined): number => {
 
 export const useExperiences = (): ExperienceResp => {
 	const sorted: typeof experiences = useMemo(
-		() =>
-		{
-			return {
-				startup: experiences.startup.map((entry) => ({
+		() => ({
+			startup: experiences.startup
+				.map((entry) => ({
 					...entry,
 					roles: entry.roles.toSorted((a, b) =>
 						a.end === b.end
@@ -28,7 +27,8 @@ export const useExperiences = (): ExperienceResp => {
 					),
 				}))
 				.sort((a, b) => endMonth(b.roles[0]) - endMonth(a.roles[0])),
-				traditional: experiences.traditional.map((entry) => ({
+			traditional: experiences.traditional
+				.map((entry) => ({
 					...entry,
 					roles: entry.roles.toSorted((a, b) =>
 						a.end === b.end
@@ -37,13 +37,12 @@ export const useExperiences = (): ExperienceResp => {
 					),
 				}))
 				.sort((a, b) => endMonth(b.roles[0]) - endMonth(a.roles[0])),
-			}
-		},
+		}),
 		[],
 	);
 
 	return {
 		experience: sorted,
-		totalStartups: experiences.startup.length
+		totalStartups: experiences.startup.length,
 	};
 };

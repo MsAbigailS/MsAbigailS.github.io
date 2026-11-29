@@ -1,15 +1,13 @@
 import "@/index.css";
 import { Footer } from "@/components/Footer.tsx";
 import { Navbar } from "@/components/Navbar.tsx";
+import ShapeGrid from "@/components/ShapeGrid.tsx";
 import { ExperienceSection } from "@/components/sections/ExperienceSection.tsx";
 import { HackathonSection } from "@/components/sections/HackathonSection.tsx";
 import { Hero } from "@/components/sections/Hero.tsx";
 import { ProjectsSection } from "@/components/sections/ProjectsSection.tsx";
-import ShapeGrid from "./components/ShapeGrid.tsx";
-import type { JSX } from "react/jsx-runtime";
 
 export function App() {
-
 	return (
 		<div className="flex min-h-dvh flex-col">
 			<div
@@ -43,9 +41,9 @@ export function App() {
 				<div className="mt-25">
 					<Hero />
 				</div>
-				<ExperienceSection index={1}/>
-				<ProjectsSection index={2}/>
-				<HackathonSection index={3}/>
+				<ExperienceSection index={1} />
+				<ProjectsSection index={2} />
+				<HackathonSection index={3} />
 			</div>
 			<Footer />
 		</div>

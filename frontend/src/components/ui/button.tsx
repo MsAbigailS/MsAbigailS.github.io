@@ -1,6 +1,6 @@
-import { omitProps } from "@/lib/omitProps.ts";
 import { Button as ButtonPrimitive } from "@base-ui/react/button";
 import { cva, type VariantProps } from "class-variance-authority";
+import { omitProps } from "@/lib/omitProps.ts";
 import { cn } from "@/lib/utils.ts";
 
 const buttonVariants = cva(

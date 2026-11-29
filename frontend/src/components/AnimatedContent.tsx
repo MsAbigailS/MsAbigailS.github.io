@@ -1,6 +1,5 @@
 "use client";
 
-import { omitProps } from "@/lib/omitProps.ts";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
@@ -11,6 +10,7 @@ import {
 	useLayoutEffect,
 	useRef,
 } from "react";
+import { omitProps } from "@/lib/omitProps.ts";
 
 gsap.registerPlugin(ScrollTrigger);
 

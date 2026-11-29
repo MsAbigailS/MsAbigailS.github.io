@@ -18,10 +18,7 @@ export const Navbar = () => {
 				className="title flex w-full items-center gap-2 rounded-lg text-xl"
 				href="#about"
 			>
-				<Monogram
-					monogram={initial}
-					variant="compact"
-				/>
+				<Monogram monogram={initial} variant="compact" />
 				{displayName}
 			</a>
 

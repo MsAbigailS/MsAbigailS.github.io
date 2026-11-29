@@ -12,7 +12,7 @@ export const Navbar = () => {
 		: name;
 
 	return (
-		<header className="relative z-30 grid grid-cols-[1fr_auto] items-center gap-y-3 bg-background-primary px-4 py-4 md:flex md:gap-x-12 md:pl-8">
+		<header className="sticky z-30 grid grid-cols-[1fr_auto] items-center gap-y-3 bg-background-primary px-4 py-4 md:flex md:gap-x-12 md:pl-8">
 			<a
 				aria-label={name}
 				className="title flex w-fit items-center gap-2 rounded-lg text-xl"

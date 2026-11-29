@@ -84,7 +84,8 @@
 				"vitest.config.ts",
 				".storybook/*.ts",
 				".storybook/*.tsx",
-				"src/**/*.stories.ts"
+				"src/**/*.stories.ts",
+				"src/**/*.stories.tsx"
 			],
 			"linter": {
 				"rules": {

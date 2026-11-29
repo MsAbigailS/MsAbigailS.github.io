@@ -1,4 +1,4 @@
-type Award = {
+export type Award = {
 	readonly name: string;
 	readonly hackathon: string;
 	readonly project: string;

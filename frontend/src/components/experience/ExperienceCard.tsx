@@ -40,7 +40,7 @@ export const ExperienceCard = (props: ExperienceCardProps) => {
 		);
 
 	return (
-		<Card variant="primary" size="md" shape="wide" orientation="landscape">
+		<Card variant="spotlight" size="md" shape="wide" orientation="landscape">
 			<header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
 				<div className="flex items-center gap-4">
 					<Monogram

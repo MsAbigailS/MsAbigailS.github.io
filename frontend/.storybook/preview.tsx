@@ -1,8 +1,11 @@
 import type { Preview } from "@storybook/react-vite";
-import "@styles/globals.css";
+import "@/index.css";
 
 const preview: Preview = {
 	parameters: {
+		options: {
+			storySort: { order: ["Components", "Portfolio", "Effects", "*"] },
+		},
 		controls: {
 			matchers: {
 				color: /(background|color)$/iu,

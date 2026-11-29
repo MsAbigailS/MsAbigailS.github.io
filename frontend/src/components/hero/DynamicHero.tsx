@@ -42,7 +42,7 @@ export const DynamicHero = () => {
 	}, []);
 	const me: ReturnType<typeof useMe> = useMe();
 	return (
-		<div className="relative h-[clamp(14rem,52vw,20rem)] md:h-auto">
+		<div className="relative -top-12 h-[clamp(14rem,52vw,20rem)] md:h-auto">
 			<Lanyard
 				frontContent={<LanyardFront name={me.name} />}
 				backContent={<LanyardBack stats={stats} />}

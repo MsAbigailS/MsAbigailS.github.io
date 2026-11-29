@@ -4,7 +4,7 @@ import { monthIndex } from "@/lib/monthIndex.ts";
 
 interface ExperienceResp {
 	readonly experience: typeof experiences;
-	readonly total: number;
+	readonly totalStartups: number;
 }
 
 const endMonth = (role: Experience["roles"][number] | undefined): number => {
@@ -17,8 +17,9 @@ const endMonth = (role: Experience["roles"][number] | undefined): number => {
 export const useExperiences = (): ExperienceResp => {
 	const sorted: typeof experiences = useMemo(
 		() =>
-			experiences
-				.map((entry) => ({
+		{
+			return {
+				startup: experiences.startup.map((entry) => ({
 					...entry,
 					roles: entry.roles.toSorted((a, b) =>
 						a.end === b.end
@@ -27,11 +28,22 @@ export const useExperiences = (): ExperienceResp => {
 					),
 				}))
 				.sort((a, b) => endMonth(b.roles[0]) - endMonth(a.roles[0])),
+				traditional: experiences.traditional.map((entry) => ({
+					...entry,
+					roles: entry.roles.toSorted((a, b) =>
+						a.end === b.end
+							? monthIndex(b.start) - monthIndex(a.start)
+							: endMonth(b) - endMonth(a),
+					),
+				}))
+				.sort((a, b) => endMonth(b.roles[0]) - endMonth(a.roles[0])),
+			}
+		},
 		[],
 	);
 
 	return {
 		experience: sorted,
-		total: experiences.length,
+		totalStartups: experiences.startup.length
 	};
 };

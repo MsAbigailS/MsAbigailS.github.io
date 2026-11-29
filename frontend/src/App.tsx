@@ -11,7 +11,7 @@ import type { JSX } from "react/jsx-runtime";
 export function App() {
 
 	return (
-		<div className="isolate flex min-h-dvh flex-col">
+		<div className="flex min-h-dvh flex-col">
 			<div
 				aria-hidden="true"
 				className="pointer-events-none fixed inset-0 -z-10"
@@ -40,7 +40,7 @@ export function App() {
 			</div>
 			<div className="mx-auto w-full max-w-content flex-1 overflow-clip pb-card-inset">
 				<Navbar />
-				<div className="mt-12">
+				<div className="mt-25">
 					<Hero />
 				</div>
 				<ExperienceSection index={1}/>

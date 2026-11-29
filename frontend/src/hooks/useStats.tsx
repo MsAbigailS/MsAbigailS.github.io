@@ -25,7 +25,7 @@ export const useStats = ():UseStatsResponse => {
             },
             {
                 name: "Startup",
-                stat: `${experiences.length}`,
+                stat: `${experiences.startup.length}`,
                 icon: <Rocket/>
             }
         ]

@@ -34,6 +34,8 @@ export const ProjectCard = (props: { project: Project }) => {
 					<h3 className="title text-3xl">
 						<a
 							href={props.project.showcaseUrl ?? props.project.repositoryUrl}
+							target="_blank"
+							rel="noopener noreferrer"
 							className="group flex items-baseline justify-between gap-4 hover:text-accent"
 						>
 							{props.project.title}
@@ -86,6 +88,8 @@ export const ProjectCard = (props: { project: Project }) => {
 				<footer className="flex items-center justify-between gap-4">
 					<a
 						href={props.project.showcaseUrl ?? props.project.repositoryUrl}
+						target="_blank"
+						rel="noopener noreferrer"
 						className="inline-flex items-center gap-2 font-serif font-semibold text-accent hover:underline"
 					>
 						{props.project.showcaseUrl ? "View on Devpost" : "View on GitHub"}
@@ -94,6 +98,8 @@ export const ProjectCard = (props: { project: Project }) => {
 					{props.project.showcaseUrl !== undefined && (
 						<a
 							href={props.project.repositoryUrl}
+							target="_blank"
+							rel="noopener noreferrer"
 							aria-label={`View source code for ${props.project.title} on GitHub`}
 							className="inline-flex size-9 items-center justify-center rounded text-text-primary/80 hover:text-accent"
 						>

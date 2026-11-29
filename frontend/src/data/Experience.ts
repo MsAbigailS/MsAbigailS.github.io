@@ -17,7 +17,7 @@ export interface Experience {
 	readonly roles: Role[];
 }
 
-export const experiences: Experience[] = [
+const startupExperiences: Experience[] = [
 	{
 		company: {
 			name: "Happyverse",
@@ -25,7 +25,7 @@ export const experiences: Experience[] = [
 		roles: [
 			{
 				title: "Software Contractor",
-				start: "Aug 2025",
+				start: "Jul 2025",
 				end: "Aug 2025",
 				impacts: [
 					"Lorem ipsum dolor sit amet consectetur adipiscing elit",
@@ -36,14 +36,14 @@ export const experiences: Experience[] = [
 			{
 				title: "Founding Engineer",
 				start: "Aug 2025",
-				end: "Aug 2025",
+				end: "Oct 2025",
 				impacts: [
 					"Consectetur adipiscing elit quisque faucibus ex sapien vitae",
 				],
 			},
 			{
 				title: "Head of AI Engineering",
-				start: "Aug 2025",
+				start: "Oct 2025",
 				end: "Jan 2026",
 				impacts: ["Ex sapien vitae pellentesque sem placerat in id"],
 			},
@@ -67,3 +67,34 @@ export const experiences: Experience[] = [
 		],
 	},
 ];
+
+const traditionalExperience: Experience[] = [
+	{
+		company: {
+			name: "ExxonMobil",
+		},
+		roles: [
+			{
+				title: "",
+				start: "Jun 2024",
+				end: "Jan 2025",
+				impacts: [
+					"Lorem ipsum dolor sit amet consectetur adipiscing elit",
+					"Sit amet consectetur adipiscing elit quisque faucibus ex",
+					"Adipiscing elit quisque faucibus ex sapien vitae pellentesque",
+				],
+			}
+		]
+	}
+];
+
+// todo: better name
+interface Experiences {
+	startup: Experience[];
+	traditional: Experience[];
+}
+
+export const experiences: Experiences = {
+	startup: startupExperiences,
+	traditional: traditionalExperience
+}

@@ -12,7 +12,12 @@ export const ExperienceSection = (props: { index?: number }) => {
 			subtitle="career"
 			index={props.index ?? 1}
 		>
-			{experiences.experience.map((entry) => (
+			{experiences.experience.startup.map((entry) => (
+				<SectionItem key={entry.company.name}>
+					<ExperienceCard experience={entry} />
+				</SectionItem>
+			))}
+			{experiences.experience.traditional.map((entry) => (
 				<SectionItem key={entry.company.name}>
 					<ExperienceCard experience={entry} />
 				</SectionItem>

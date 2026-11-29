@@ -12,10 +12,10 @@ export const Navbar = () => {
 		: name;
 
 	return (
-		<header className="sticky z-30 grid grid-cols-[1fr_auto] items-center gap-y-3 bg-background-primary px-4 py-4 md:flex md:gap-x-12 md:pl-8">
+		<header className="sticky rounded-md top-10 bg-background-secondary z-30 grid grid-cols-[1fr_auto] items-center gap-y-3 px-4 py-4 md:flex md:gap-x-12 md:pl-8">
 			<a
 				aria-label={name}
-				className="title flex w-fit items-center gap-2 rounded-lg text-xl"
+				className="title flex w-full items-center gap-2 rounded-lg text-xl"
 				href="#about"
 			>
 				<Monogram
@@ -27,7 +27,7 @@ export const Navbar = () => {
 
 			<nav
 				aria-label="Main navigation"
-				className="col-span-full row-start-2 flex items-center justify-center gap-x-5 text-sm text-text-primary/75 sm:gap-x-7 md:text-base"
+				className="w-full row-start-2 flex items-center justify-center gap-x-5 text-sm text-text-primary/75 sm:gap-x-7 md:text-base"
 			>
 				{sections.map((section) => (
 					<a

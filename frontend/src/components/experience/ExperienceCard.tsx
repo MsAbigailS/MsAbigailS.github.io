@@ -50,7 +50,11 @@ export const ExperienceCard = (props: ExperienceCardProps) => {
 					<div>
 						<h3 className="title text-2xl sm:text-3xl">
 							{props.experience.company.link ? (
-								<a href={props.experience.company.link.url}>
+								<a
+									href={props.experience.company.link.url}
+									target="_blank"
+									rel="noopener noreferrer"
+								>
 									{props.experience.company.name}
 								</a>
 							) : (

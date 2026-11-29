@@ -1873,7 +1873,7 @@ const Lanyard = (props: LanyardProps) => {
 			ref={surfaceRef}
 			className={
 				overlay
-					? "pointer-events-none fixed inset-0 z-[60] overflow-hidden"
+					? "pointer-events-none fixed inset-0 z-20 overflow-hidden"
 					: "pointer-events-none relative size-full overflow-hidden"
 			}
 		>

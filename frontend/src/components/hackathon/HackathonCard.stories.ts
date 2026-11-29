@@ -1,15 +1,16 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { awards } from "@/data/Awards.ts";
+import { expect, within } from "storybook/test";
 import { HackathonCard } from "./HackathonCard.tsx";
 
 const meta = {
 	title: "Portfolio/HackathonCard",
 	component: HackathonCard,
 	args: {
-		hackathon: "Axxess Hackathon 2023",
-		awards: awards.filter(
-			(award) => award.hackathon === "Axxess Hackathon 2023",
-		),
+		award: {
+			name: "1st Place Overall",
+			hackathon: "Axxess Hackathon 2023",
+			project: "MedMate",
+		},
 	},
 } satisfies Meta<typeof HackathonCard>;
 
@@ -19,19 +20,27 @@ type Story = StoryObj<typeof meta>;
 export const WithProjectDetails: Story = {};
 export const MultipleAwards: Story = {
 	args: {
-		hackathon: "HackRice 2023",
-		awards: awards.filter((award) => award.hackathon === "HackRice 2023"),
+		award: {
+			name: "1st Place for Best .Tech Domain Name",
+			hackathon: "HackRice 2023",
+			project: "The Greenhouse Mission",
+		},
+	},
+	play: async (context) => {
+		const list = context.canvas.getByRole("list", { name: "Awards" });
+		const items = within(list).getAllByRole("listitem");
+		await expect(items.map((item) => item.textContent)).toEqual([
+			"1st Place for Best .Tech Domain Name",
+			"2nd Place in the SLB Challenge",
+		]);
 	},
 };
 export const AwardOnly: Story = {
 	args: {
-		hackathon: "Community Hackathon",
-		awards: [
-			{
-				name: "Audience Choice",
-				hackathon: "Community Hackathon",
-				project: "Neighborhood Guide",
-			},
-		],
+		award: {
+			name: "Audience Choice",
+			hackathon: "Community Hackathon",
+			project: "Neighborhood Guide",
+		},
 	},
 };

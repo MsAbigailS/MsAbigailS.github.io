@@ -8,7 +8,7 @@
 	}
 
 	section[id] {
-		scroll-margin-top: 1rem;
+		@apply scroll-mt-32 md:scroll-mt-24;
 	}
 
 	body {
@@ -36,7 +36,7 @@
 	}
 
 	.footer {
-		@apply w-full bg-background-primary py-6 font-serif font-semibold;
+		@apply w-full bg-background-secondary py-6 font-serif font-semibold;
 	}
 }
 

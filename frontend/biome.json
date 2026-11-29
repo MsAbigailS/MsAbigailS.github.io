@@ -6,7 +6,14 @@
 		"useIgnoreFile": true
 	},
 	"files": {
-		"includes": ["**"]
+		"includes": [
+			"**",
+			"!src/components/AnimatedContent.tsx",
+			"!src/components/Lanyard.tsx",
+			"!src/components/ShapeGrid.tsx",
+			"!src/components/SpecularButton.tsx",
+			"!src/components/SpotlightCard.tsx"
+		]
 	},
 	"formatter": {
 		"enabled": true,

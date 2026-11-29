@@ -19,9 +19,8 @@ export const Navbar = () => {
 				href="#about"
 			>
 				<Monogram
-					className="size-9 border-0 bg-text-primary/5 p-0 text-base"
 					monogram={initial}
-					variant="tertiary"
+					variant="compact"
 				/>
 				{displayName}
 			</a>

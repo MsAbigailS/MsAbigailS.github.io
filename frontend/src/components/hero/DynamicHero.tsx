@@ -6,7 +6,7 @@ import { useStats } from "@/hooks/useStats.tsx";
 
 const LanyardFront = (props: { readonly name: string }) => (
 	<div className="flex h-full flex-col items-center justify-center gap-5 bg-background-primary px-5 text-center text-text-primary">
-		<Monogram variant="idk" monogram={props.name.charAt(0)} />
+		<Monogram variant="plain" monogram={props.name.charAt(0)} />
 		<span className="title text-4xl">{props.name}</span>
 	</div>
 );

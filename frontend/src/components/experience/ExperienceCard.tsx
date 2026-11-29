@@ -45,7 +45,7 @@ export const ExperienceCard = (props: ExperienceCardProps) => {
 				<div className="flex items-center gap-4">
 					<Monogram
 						monogram={props.experience.company.name.charAt(0)}
-						variant="tertiary"
+						variant="compact"
 					/>
 					<div>
 						<h3 className="title text-2xl sm:text-3xl">

@@ -53,6 +53,7 @@
 		"@vitejs/plugin-react": "^6.3.0",
 		"@vitest/browser-playwright": "latest",
 		"@vitest/coverage-v8": "latest",
+		"gh-pages": "^6.3.0",
 		"knip": "^6.48.0",
 		"playwright": "latest",
 		"storybook": "10.6.9",

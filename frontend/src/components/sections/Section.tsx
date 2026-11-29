@@ -3,22 +3,28 @@ import AnimatedContent from "@/components/AnimatedContent.tsx";
 
 interface SectionItemProps {
 	readonly children: ReactNode;
+	readonly animate?: boolean;
 	readonly className?: string;
 }
 
-export const SectionItem = (props: SectionItemProps) => (
-	<AnimatedContent
-		className={props.className}
-		distance={120}
-		duration={1.6}
-		animateOpacity={false}
-		ease="elastic.out(1, 0.55)"
-		stagger={0.08}
-		once={false}
-	>
-		{props.children}
-	</AnimatedContent>
-);
+export const SectionItem = (props: SectionItemProps) => {
+	if (props.animate) {
+		return <div className={props.className}>{props.children}</div>
+	}
+	return (
+		<AnimatedContent
+			className={props.className}
+			distance={120}
+			duration={1.6}
+			animateOpacity={false}
+			ease="elastic.out(1, 0.55)"
+			stagger={0.08}
+			once={false}
+		>
+			{props.children}
+		</AnimatedContent>
+	);
+};
 
 interface SectionProps {
 	readonly children: ReactNode;

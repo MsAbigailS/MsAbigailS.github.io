@@ -11,7 +11,7 @@ export const Hero = () => (
 		<SectionItem className="col-span-full flex flex-col *:flex-1 max-md:relative max-md:z-10 md:col-span-8">
 			<HeroCard />
 		</SectionItem>
-		<SectionItem className="col-span-full grid max-md:-mt-4 md:row-start-1 md:col-span-4 md:col-start-9">
+		<SectionItem animate={false} className="col-span-full grid max-md:-mt-4 md:row-start-1 md:col-span-4 md:col-start-9">
 			<DynamicHero />
 		</SectionItem>
 	</section>

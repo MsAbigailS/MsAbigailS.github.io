@@ -39,7 +39,7 @@
 		@apply w-full bg-background-secondary py-6 font-serif font-semibold;
 	}
 
-	.hero { 
+	.hero {
 		@apply mt-6 md:mt-25;
 	}
 }

@@ -28,8 +28,8 @@ interface SectionProps {
 	readonly index?: number;
 }
 
-const formatSubtitle = (subtitle: string, num: number) =>
-	`${num.toString().padStart(2, "0")} / ${subtitle}`;
+const formatSubtitle = (title: string, subtitle: string, num: number) =>
+	`${num.toString().padStart(2, "0")}${title ? ` / ${subtitle}` : null}`;
 
 export const Section = (props: SectionProps) => (
 	<section
@@ -40,7 +40,7 @@ export const Section = (props: SectionProps) => (
 		<SectionItem>
 			<p className="tech-title text-accent text-sm">
 				{props.index
-					? formatSubtitle(props.subtitle, props.index)
+					? formatSubtitle(props.title, props.subtitle, props.index)
 					: props.subtitle}
 			</p>
 		</SectionItem>

@@ -65,9 +65,8 @@ const startupExperiences: Experience[] = [
 				start: "Jan 2026",
 				end: null,
 				impacts: [
-					"Placerat in id cursus mi pretium tellus duis. Pretium tellus duis convallis tempus leo eu aenean",
-					"Purus est efficitur laoreet mauris pharetra vestibulum fusce",
-					"Nulla molestie mattis scelerisque maximus eget fermentum odio",
+					"Owned the design and development of the platform from the ground up as the initial engineer, defining the system architecture and building the frontend, backend, and database.",
+					"Led the technical portion of prospective client pitches alongside the CEO, demoing the platform, answering technical questions, and outlining engineering milestones and the product roadmap.",
 				],
 			},
 		],

@@ -38,9 +38,7 @@ export function App() {
 			</div>
 			<div className="mx-auto w-full max-w-content flex-1 overflow-clip pb-card-inset">
 				<Navbar />
-				<div className="mt-25">
 					<Hero />
-				</div>
 				<ExperienceSection index={1} />
 				<ProjectsSection index={2} />
 				<HackathonSection index={3} />

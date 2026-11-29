@@ -1,14 +1,9 @@
-import { Check, Copy } from "lucide-react";
-import { type ReactNode, useEffect, useState } from "react";
-import { Button } from "@/components/Button.tsx";
+import type { ReactNode } from "react";
 import { Card } from "@/components/Card.tsx";
 import { ContactActions } from "@/components/ContactActions.tsx";
 import { Tag } from "@/components/Tag.tsx";
 import { useAwards } from "@/hooks/useAwards.tsx";
 import { useMe } from "@/hooks/useMe.tsx";
-import { useSocials } from "@/hooks/useSocials.tsx";
-
-const COPY_FEEDBACK_MS = 1500;
 
 const Header = (props: { me: ReturnType<typeof useMe> }): ReactNode => (
 	<div className="sub-title flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-sm">
@@ -24,62 +19,6 @@ const Header = (props: { me: ReturnType<typeof useMe> }): ReactNode => (
 		</div>
 	</div>
 );
-
-const Footer = (props: { email: string }) => {
-	const { socials } = useSocials();
-	const [copyCount, setCopyCount] = useState(0);
-	const copied = copyCount > 0;
-
-	useEffect(() => {
-		if (copyCount === 0) {
-			return;
-		}
-		const timer = setTimeout(() => setCopyCount(0), COPY_FEEDBACK_MS);
-		return () => clearTimeout(timer);
-	}, [copyCount]);
-
-	const handleCopyEmail = async () => {
-		try {
-			await navigator.clipboard.writeText(props.email);
-			setCopyCount((count) => count + 1);
-		} catch {
-			setCopyCount(0);
-		}
-	};
-	return (
-		<div className="mt-auto flex flex-wrap items-center gap-2.5">
-			{socials.map((value) => (
-				<Button
-					key={value.name}
-					label={value.name}
-					icon={value.icon}
-					variant={value.variant}
-					onClick={() => {
-						window.open(value.link.url, "_blank", "noopener,noreferrer");
-					}}
-					aria={`open ${value.link.anchor}`}
-					size="md"
-				/>
-			))}
-			<Button
-				label={copied ? "Copied!" : "Copy Email"}
-				aria="Copy Email"
-				icon={
-					<span
-						aria-hidden="true"
-						data-icon="inline-start"
-						className="inline-grid size-[1em] shrink-0 *:col-start-1 *:row-start-1 *:size-full motion-safe:*:transition-opacity motion-safe:*:duration-200"
-					>
-						<Copy className={copied ? "opacity-0" : "opacity-100"} />
-						<Check className={copied ? "opacity-100" : "opacity-0"} />
-					</span>
-				}
-				onClick={handleCopyEmail}
-				size="md"
-			/>
-		</div>
-	);
-};
 
 export const HeroCard = () => {
 	const me = useMe();

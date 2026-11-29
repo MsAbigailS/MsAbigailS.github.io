@@ -2,6 +2,7 @@ import { Check, Copy } from "lucide-react";
 import { type ReactNode, useEffect, useState } from "react";
 import { Button } from "@/components/Button.tsx";
 import { Card } from "@/components/Card.tsx";
+import { ContactActions } from "@/components/ContactActions.tsx";
 import { Tag } from "@/components/Tag.tsx";
 import { useAwards } from "@/hooks/useAwards.tsx";
 import { useMe } from "@/hooks/useMe.tsx";
@@ -92,7 +93,11 @@ export const HeroCard = () => {
 			shape="rectangle"
 			orientation="landscape"
 			header={<Header me={me} />}
-			footer={<Footer email={me.email} />}
+			footer={
+				<div className="mt-auto">
+					<ContactActions email={me.email} />
+				</div>
+			}
 		>
 			<div className="h-full flex flex-col items-start justify-center">
 				<h1 id="hero-name" className="title text-display">

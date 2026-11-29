@@ -2,7 +2,8 @@ import type { ReactNode } from "react";
 import SpotlightCard from "@/components/SpotlightCard.tsx";
 import { Card as CardShadCn } from "@/components/ui/card.tsx";
 
-const baseStyle: string = "card gap-7 flex flex-col";
+const baseStyle =
+	"card flex flex-col gap-4 max-sm:p-4 sm:max-md:p-5 md:gap-7 md:p-card-inset";
 
 type CardVariant = "primary" | "spotlight";
 type CardSize = "md";
@@ -21,13 +22,13 @@ interface CardProps {
 
 const CardStyles: Record<CardVariant, string> = {
 	primary:
-		"border border-text-primary/10 bg-background-secondary p-card-inset text-text-primary ring-0",
+		"border border-text-primary/10 bg-background-secondary text-text-primary ring-0",
 	spotlight: "",
 };
 
 const RectangleSizes: Record<CardSize, Record<CardOrientation, string>> = {
 	md: {
-		landscape: "col-span-8 min-h-[clamp(24rem,33.7vw,31.5rem)]",
+		landscape: "col-span-8 md:min-h-[clamp(24rem,33.7vw,31.5rem)]",
 		portrait:
 			"col-span-4 aspect-[54/86] w-full max-w-[clamp(24rem,33.7vw,31.5rem)] self-start",
 	},

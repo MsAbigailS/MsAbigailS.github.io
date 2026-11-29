@@ -36,9 +36,9 @@ export function App() {
 					intro={true}
 				/>
 			</div>
-			<div className="mx-auto w-full max-w-content flex-1 overflow-clip pb-card-inset">
+			<div className="mx-auto w-full max-w-content flex-1 overflow-clip pb-card-inset max-md:px-4 md:w-[calc(100%-2*var(--spacing-gutter))]">
 				<Navbar />
-					<Hero />
+				<Hero />
 				<ExperienceSection index={1} />
 				<ProjectsSection index={2} />
 				<HackathonSection index={3} />

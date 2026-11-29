@@ -12,10 +12,10 @@ export const Navbar = () => {
 		: name;
 
 	return (
-		<header className="sticky rounded-md top-10 bg-background-secondary z-30 grid grid-cols-[1fr_auto] items-center gap-y-3 px-4 py-4 md:flex md:gap-x-12 md:pl-8">
+		<header className="sticky top-2 z-30 grid items-center rounded-md bg-background-secondary px-3 py-1 md:top-10 md:flex md:gap-x-12 md:py-4 md:pr-4 md:pl-8">
 			<a
 				aria-label={name}
-				className="title flex w-full items-center gap-2 rounded-lg text-xl"
+				className="title flex w-full items-center gap-2 rounded-lg text-xl max-md:min-h-11"
 				href="#about"
 			>
 				<Monogram monogram={initial} variant="compact" />
@@ -24,12 +24,12 @@ export const Navbar = () => {
 
 			<nav
 				aria-label="Main navigation"
-				className="w-full row-start-2 flex items-center justify-center gap-x-5 text-sm text-text-primary/75 sm:gap-x-7 md:text-base"
+				className="flex w-full items-center justify-between gap-x-1 text-sm text-text-primary/75 md:justify-center md:gap-x-7 md:text-base"
 			>
 				{sections.map((section) => (
 					<a
 						key={section}
-						className="rounded-sm py-1 hover:text-accent focus-visible:text-accent"
+						className="flex items-center justify-center rounded-sm py-1 hover:text-accent focus-visible:text-accent max-md:min-h-11 max-md:min-w-11 max-md:px-1"
 						href={`#${section.toLowerCase()}`}
 					>
 						{section}

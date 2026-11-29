@@ -85,7 +85,7 @@ export const ExperienceCard = (props: ExperienceCardProps) => {
 					{props.experience.roles.map((role) => (
 						<li
 							key={`${role.start}-${role.title}`}
-							className="relative ml-2 pb-8 pl-6 before:absolute before:top-3.25 before:left-0 before:h-full before:w-0.5 before:bg-text-primary/10 last:pb-0 last:before:hidden sm:pl-8"
+							className="relative ml-2 pb-8 pl-4 before:absolute before:top-3.25 before:left-0 before:h-full before:w-0.5 before:bg-text-primary/10 last:pb-0 last:before:hidden sm:pl-8"
 						>
 							<span
 								aria-hidden="true"
@@ -104,7 +104,7 @@ export const ExperienceCard = (props: ExperienceCardProps) => {
 							</div>
 							{role.impacts.length > 0 && (
 								<div className="mt-4">
-									<ul className="mt-2 list-none space-y-1 pl-5 text-base leading-relaxed text-text-primary/85">
+									<ul className="mt-2 list-none space-y-1 text-base leading-relaxed text-text-primary/85 sm:pl-5">
 										{role.impacts.map((impact) => (
 											<li key={impact}>{impact}</li>
 										))}

@@ -12,13 +12,13 @@ export const HackathonSection = (props: { index: number }) => {
 			subtitle="Recognition"
 			index={props.index}
 		>
-			<ul className="grid auto-rows-fr grid-cols-1 gap-5 sm:has-[>li:nth-child(2)]:grid-cols-2 xl:gap-7">
+			<ul className="grid grid-cols-1 gap-5 sm:auto-rows-fr sm:has-[>li:nth-child(2)]:grid-cols-2 xl:gap-7">
 				{awards.map((award) => (
 					<li
 						key={`${award.hackathon}-${award.project}-${award.name}`}
 						className="min-w-0 last:odd:col-span-full"
 					>
-						<SectionItem className="flex h-full flex-col *:flex-1">
+						<SectionItem className="flex h-fit flex-col sm:h-full sm:*:flex-1">
 							<HackathonCard award={award} />
 						</SectionItem>
 					</li>

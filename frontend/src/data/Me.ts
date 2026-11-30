@@ -13,7 +13,7 @@ interface Me {
 
 export const me: Me = {
 	name: "Abigail Smith",
-	email: "testexample@email.com",
+	email: "msabigailrsmith@gmail.com",
 	title: "Fullstack Engineer",
 	tag: "Open to collaborating",
 	elevator:

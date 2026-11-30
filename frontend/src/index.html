@@ -5,6 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="./logo.svg" />
     <title>MsAbigailS</title>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-M9F4DWBM0Z"></script>
+    <script>
+      "use strict";
+      globalThis.dataLayer ??= [];
+      function gtag() {
+        // biome-ignore lint/complexity/noArguments: Google Tag expects an arguments object for queued commands.
+        globalThis.dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-M9F4DWBM0Z");
+    </script>
     <script type="module" src="./frontend.tsx" async></script>
   </head>
   <body class="isolate">

@@ -11,6 +11,7 @@
 		"lint": "biome check --error-on-warnings --diagnostic-level=warn",
 		"build": "bun run build.ts",
 		"build:vite": "bun --bun vite build",
+		"deploy": "bun run typecheck && bun run build:vite && bun --bun gh-pages -d dist-vite",
 		"preview:vite": "bun --bun vite preview",
 		"typecheck": "bun check",
 		"test": "bun --bun vitest run --project storybook",

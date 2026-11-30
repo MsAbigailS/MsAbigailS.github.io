@@ -1,3 +1,4 @@
+// @ts-nocheck -- Vendored React Bits implementation.
 "use client";
 
 import {
@@ -46,6 +47,7 @@ export interface LanyardProps {
 	cornerRadius?: number;
 	size?: number;
 	anchor?: Anchor;
+	topInset?: number;
 	strapLength?: number;
 	strapImage?: string;
 	strapColor?: string;
@@ -57,6 +59,8 @@ export interface LanyardProps {
 	breeze?: number;
 	interactive?: boolean;
 	intro?: boolean;
+	/** Opening swing angle in radians for an inline lanyard. */
+	introAngle?: number;
 	className?: string;
 	style?: CSSProperties;
 }
@@ -71,6 +75,7 @@ interface Settings {
 	cornerRadius: number;
 	size: number;
 	anchor: Anchor;
+	topInset: number;
 	strapLength: number;
 	strapImage?: string;
 	strapColor: string;
@@ -82,6 +87,7 @@ interface Settings {
 	breeze: number;
 	interactive: boolean;
 	intro: boolean;
+	introAngle: number;
 }
 
 interface Images {
@@ -880,18 +886,21 @@ const placeHanging = (
 	layout: CardLayout,
 	intro: boolean,
 	fromTop = false,
+	introAngle = Math.PI / 2,
 ) => {
 	const { nodes, previous, velocities, body, anchor } = sim;
 	nodes[0].copy(anchor);
 	for (let i = 1; i <= JOINTS; i++) {
 		const node = nodes[i]!.copy(nodes[i - 1]!);
 		if (intro && fromTop) node.y += layout.height / JOINTS;
-		else if (intro) node.x += sim.rest;
-		else node.y -= sim.rest;
+		else if (intro) {
+			node.x += sim.rest * Math.sin(introAngle);
+			node.y -= sim.rest * Math.cos(introAngle);
+		} else node.y -= sim.rest;
 	}
 	body.quaternion.identity();
 	if (intro && !fromTop)
-		body.quaternion.setFromAxisAngle(new Three.Vector3(0, 0, 1), Math.PI / 2);
+		body.quaternion.setFromAxisAngle(new Three.Vector3(0, 0, 1), introAngle);
 	body.hang.set(0, layout.hangY, 0);
 	const offset = scratch.a.copy(body.hang).applyQuaternion(body.quaternion);
 	body.position.copy(nodes[JOINTS]).sub(offset);
@@ -1096,6 +1105,7 @@ const Lanyard = (props: LanyardProps) => {
 		cornerRadius: props.cornerRadius ?? 0.3,
 		size: props.size ?? 0.6,
 		anchor: props.anchor ?? "center",
+		topInset: props.topInset ?? 0,
 		strapLength: props.strapLength ?? 0.5,
 		strapImage: props.strapImage,
 		strapColor: props.strapColor ?? "#111111",
@@ -1107,6 +1117,7 @@ const Lanyard = (props: LanyardProps) => {
 		breeze: props.breeze ?? 0.5,
 		interactive,
 		intro: props.intro ?? true,
+		introAngle: props.introAngle ?? Math.PI / 2,
 	};
 
 	useEffect(() => {
@@ -1336,10 +1347,11 @@ const Lanyard = (props: LanyardProps) => {
 				.normalize()
 				.transformDirection(camera.matrixWorldInverse);
 			const anchorX = ((ANCHORS[s.anchor] ?? 0.5) - 0.5) * viewWidth;
-			const anchorY = viewHeight * (0.5 + view.pageOffset / view.height) + 0.2;
+			const frameTop = viewHeight * (0.5 - s.topInset / view.height);
+			const anchorY =
+				frameTop + (viewHeight * view.pageOffset) / view.height + 0.2;
 			const cardTop =
-				viewHeight / 2 -
-				viewHeight * mix(0.12, 0.42, clamp(s.strapLength, 0, 1));
+				frameTop - viewHeight * mix(0.12, 0.42, clamp(s.strapLength, 0, 1));
 			const hangTop = cardTop + (layout.hangY - layout.height / 2);
 			sim.anchor.set(anchorX, anchorY, 0);
 			configureSimulation(sim, layout, anchorY - hangTop);
@@ -1365,7 +1377,7 @@ const Lanyard = (props: LanyardProps) => {
 				ring.position.set(0, layout.ringY, 0);
 				applied.framingKey = "";
 			}
-			const framingKey = `${layoutKey}|${s.size}|${s.anchor}|${s.strapLength}|${view.width}|${view.height}|${view.pageOffset}`;
+			const framingKey = `${layoutKey}|${s.size}|${s.anchor}|${s.topInset}|${s.strapLength}|${view.width}|${view.height}|${view.pageOffset}`;
 			if (framingKey !== applied.framingKey) {
 				frameView();
 				if (!placed) {
@@ -1374,6 +1386,7 @@ const Lanyard = (props: LanyardProps) => {
 						layout,
 						s.intro && !reducedMotion,
 						overlay && attachToPageTop,
+						s.introAngle,
 					);
 					placed = true;
 				} else if (layoutKey !== applied.layoutKey) {

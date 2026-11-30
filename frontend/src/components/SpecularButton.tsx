@@ -1,3 +1,4 @@
+// @ts-nocheck -- Vendored React Bits implementation.
 "use client";
 
 import {

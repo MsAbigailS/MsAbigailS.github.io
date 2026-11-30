@@ -1,0 +1,106 @@
+{
+	"$schema": "https://biomejs.dev/schemas/2.6.8/schema.json",
+	"vcs": {
+		"enabled": true,
+		"clientKind": "git",
+		"useIgnoreFile": true
+	},
+	"files": {
+		"includes": [
+			"**",
+			"!src/components/AnimatedContent.tsx",
+			"!src/components/Lanyard.tsx",
+			"!src/components/ShapeGrid.tsx",
+			"!src/components/SpecularButton.tsx",
+			"!src/components/SpotlightCard.tsx"
+		]
+	},
+	"formatter": {
+		"enabled": true,
+		"indentStyle": "tab"
+	},
+	"css": {
+		"parser": {
+			"tailwindDirectives": true
+		}
+	},
+	"linter": {
+		"enabled": true,
+		"rules": {
+			"preset": "all",
+			"complexity": {
+				"noExcessiveLinesPerFunction": "off"
+			},
+			"correctness": {
+				"noUnknownFunction": {
+					"level": "error",
+					"options": { "ignore": ["theme"] }
+				}
+			},
+			"suspicious": {
+				"noUntrustedLicenses": "info"
+			}
+		},
+		"domains": {
+			"astro": "none",
+			"drizzle": "none",
+			"next": "none",
+			"playwright": "none",
+			"qwik": "none",
+			"reactNative": "none",
+			"solid": "none",
+			"svelte": "none",
+			"tanstackQuery": "none",
+			"test": "none",
+			"turborepo": "none",
+			"vue": "none",
+			"react": "all",
+			"tailwind": "all",
+			"types": "all",
+			"project": "all"
+		}
+	},
+	"javascript": {
+		"formatter": {
+			"quoteStyle": "double"
+		}
+	},
+	"assist": {
+		"enabled": true,
+		"actions": {
+			"source": {
+				"organizeImports": "on"
+			}
+		}
+	},
+	"overrides": [
+		{
+			"includes": ["build.ts", "vite.config.ts", "src/index.ts"],
+			"linter": {
+				"rules": {
+					"correctness": {
+						"noNodejsModules": "off"
+					}
+				}
+			}
+		},
+		{
+			"includes": [
+				"tailwind.config.ts",
+				"vite.config.ts",
+				"vitest.config.ts",
+				".storybook/*.ts",
+				".storybook/*.tsx",
+				"src/**/*.stories.ts",
+				"src/**/*.stories.tsx"
+			],
+			"linter": {
+				"rules": {
+					"style": {
+						"noDefaultExport": "off"
+					}
+				}
+			}
+		}
+	]
+}

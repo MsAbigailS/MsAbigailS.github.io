@@ -1,0 +1,51 @@
+@import "../styles/globals.css";
+
+@layer base {
+	@media (prefers-reduced-motion: no-preference) {
+		html {
+			scroll-behavior: smooth;
+		}
+	}
+
+	section[id] {
+		@apply scroll-mt-28 md:scroll-mt-24;
+	}
+
+	body {
+		@apply m-0 font-inter text-text-primary bg-background-primary tracking-tight;
+	}
+
+	.title {
+		@apply font-serif font-semibold tracking-tight;
+	}
+
+	.sub-title {
+		@apply font-serif font-semibold tracking-tight;
+	}
+
+	.tech-title {
+		@apply font-mono uppercase tracking-tighter;
+	}
+
+	.section {
+		@apply grid grid-cols-12 gap-4 lg:gap-7;
+	}
+
+	.tag {
+		@apply font-serif font-thin;
+	}
+
+	.footer {
+		@apply w-full bg-background-secondary py-6 font-serif font-semibold;
+	}
+
+	.hero {
+		@apply mt-6 md:mt-25;
+	}
+}
+
+@layer utilities {
+	.card {
+		@apply rounded-2xl bg-background-secondary text-inherit;
+	}
+}

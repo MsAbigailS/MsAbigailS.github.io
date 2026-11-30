@@ -1,5 +1,6 @@
 import { HackathonCard } from "@/components/hackathon/HackathonCard.tsx";
 import { Section, SectionItem } from "@/components/sections/Section.tsx";
+import { sectionIds } from "@/data/sections.ts";
 import { useAwards } from "@/hooks/useAwards.tsx";
 
 export const HackathonSection = (props: { index: number }) => {
@@ -7,7 +8,7 @@ export const HackathonSection = (props: { index: number }) => {
 
 	return (
 		<Section
-			id="awards"
+			id={sectionIds.Awards}
 			title={`${total} Hackathon Awards`}
 			subtitle="Recognition"
 			index={props.index}

@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import { Card } from "@/components/Card.tsx";
 import { ContactActions } from "@/components/ContactActions.tsx";
 import { Tag } from "@/components/Tag.tsx";
-import { useAwards } from "@/hooks/useAwards.tsx";
 import { useMe } from "@/hooks/useMe.tsx";
 
 const Header = (props: { me: ReturnType<typeof useMe> }): ReactNode => (
@@ -20,10 +19,8 @@ const Header = (props: { me: ReturnType<typeof useMe> }): ReactNode => (
 	</div>
 );
 
-export const HeroCard = () => {
+export const HeroCard = (props: { headingId?: string }) => {
 	const me = useMe();
-	const { awards } = useAwards();
-	const featuredAward = awards.find((award) => award.project === "MedMate");
 
 	return (
 		<Card
@@ -39,7 +36,7 @@ export const HeroCard = () => {
 			}
 		>
 			<div className="h-full flex flex-col items-start justify-center">
-				<h1 id="hero-name" className="title text-display">
+				<h1 id={props.headingId} className="title text-display">
 					{me.name}
 				</h1>
 				<p className="sub-title mt-2.5 text-2xl text-accent lg:text-3xl">
@@ -48,15 +45,6 @@ export const HeroCard = () => {
 				<p className="mt-4 text-body text-text-primary/85 lg:mt-6 lg:text-xl">
 					{me.elevator}
 				</p>
-				{/* {featuredAward && (
-					<a
-						href="#projects"
-						className="mt-3 text-sm font-medium text-accent underline decoration-accent/50 underline-offset-4"
-					>
-						{featuredAward.project} won {featuredAward.name.toLowerCase()} at{" "}
-						{featuredAward.hackathon}.
-					</a>
-				)} */}
 			</div>
 		</Card>
 	);

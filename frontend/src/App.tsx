@@ -32,7 +32,7 @@ export function App() {
 					glow={0.1}
 					twinkle={0.1}
 					fade={0}
-					clickCascade={true}
+					clickCascade={false}
 					intro={true}
 				/>
 			</div>

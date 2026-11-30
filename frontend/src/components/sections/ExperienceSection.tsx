@@ -1,5 +1,6 @@
 import { ExperienceCard } from "@/components/experience/ExperienceCard.tsx";
 import { Section, SectionItem } from "@/components/sections/Section.tsx";
+import { sectionIds } from "@/data/sections.ts";
 import { useExperiences } from "@/hooks/useExperience.tsx";
 
 export const ExperienceSection = (props: { index?: number }) => {
@@ -7,7 +8,7 @@ export const ExperienceSection = (props: { index?: number }) => {
 
 	return (
 		<Section
-			id="experience"
+			id={sectionIds.Experience}
 			title="Experience"
 			subtitle="career"
 			index={props.index}

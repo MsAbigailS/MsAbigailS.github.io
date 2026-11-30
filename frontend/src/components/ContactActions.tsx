@@ -1,9 +1,28 @@
 import { Check, Copy } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Button } from "@/components/Button.tsx";
 import { useSocials } from "@/hooks/useSocials.tsx";
 
 const COPY_FEEDBACK_MS = 1500;
+
+type Social = ReturnType<typeof useSocials>["socials"][number];
+
+const SocialButton = ({ social }: { social: Social }) => {
+	const openLink = useCallback(() => {
+		window.open(social.link.url, "_blank", "noopener,noreferrer");
+	}, [social.link.url]);
+
+	return (
+		<Button
+			label={social.name}
+			icon={social.icon}
+			variant={social.variant}
+			onClick={openLink}
+			aria={`open ${social.link.anchor}`}
+			size="md"
+		/>
+	);
+};
 
 export const ContactActions = (props: { email: string }) => {
 	const { socials } = useSocials();
@@ -28,18 +47,8 @@ export const ContactActions = (props: { email: string }) => {
 	};
 	return (
 		<div className="grid w-full grid-cols-2 items-center gap-2.5 max-md:[&>button]:min-h-11 max-md:[&>button]:px-3 max-md:[&>button:last-child]:col-span-full md:flex md:w-auto md:flex-wrap">
-			{socials.map((value) => (
-				<Button
-					key={value.name}
-					label={value.name}
-					icon={value.icon}
-					variant={value.variant}
-					onClick={() => {
-						window.open(value.link.url, "_blank", "noopener,noreferrer");
-					}}
-					aria={`open ${value.link.anchor}`}
-					size="md"
-				/>
+			{socials.map((social) => (
+				<SocialButton key={social.name} social={social} />
 			))}
 			<Button
 				label={copied ? "Copied!" : "Copy Email"}

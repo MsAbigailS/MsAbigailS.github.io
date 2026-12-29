@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { createElement } from "react";
 import { expect, waitFor } from "storybook/test";
 import Lanyard from "./Lanyard.tsx";
 
@@ -28,6 +29,37 @@ export const WithoutWebGL: Story = {
 			await expect(
 				canvasElement.querySelector('canvas[data-lanyard="canvas"]'),
 			).toBeVisible();
+			await expect(
+				canvasElement.querySelector("polygon[points]"),
+			).toBeInTheDocument();
+		});
+	},
+};
+
+export const PendingArtwork: Story = {
+	play: async ({ args, canvasElement, mount }) => {
+		const imageReady = Promise.withResolvers<void>();
+		const backContent = createElement("img", {
+			alt: "Badge artwork",
+			src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'/%3E",
+			ref: (image: HTMLImageElement | null) => {
+				if (image) {
+					image.decode = () => imageReady.promise;
+				}
+			},
+		});
+		await mount(
+			createElement(Lanyard, { ...args, frontContent: "Front", backContent }),
+		);
+		await waitFor(async () => {
+			await expect(
+				canvasElement.querySelector("canvas[data-lanyard]"),
+			).toBeInTheDocument();
+		});
+		// The hit polygon is updated only after a frame has been painted.
+		await expect(canvasElement.querySelector("polygon[points]")).toBeNull();
+		imageReady.resolve();
+		await waitFor(async () => {
 			await expect(
 				canvasElement.querySelector("polygon[points]"),
 			).toBeInTheDocument();

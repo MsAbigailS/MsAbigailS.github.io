@@ -67,6 +67,8 @@ export interface LanyardProps {
 }
 
 interface Settings {
+	hasFrontContent: boolean;
+	hasBackContent: boolean;
 	frontImage?: string;
 	backImage?: string;
 	imageFit: ImageFit;
@@ -1077,13 +1079,13 @@ const Lanyard = (props: LanyardProps) => {
 	const hitAreaRef = useRef<SVGSVGElement>(null);
 	const strapRef = useRef<SVGPolylineElement>(null);
 	const badgeRef = useRef<SVGPolygonElement>(null);
-	const artwork = useRef<Record<"front" | "back", HTMLCanvasElement | null>>({
-		front: null,
-		back: null,
-	});
+	// Undefined means capture is pending. Null means it failed and the fallback can render.
+	const artwork = useRef<
+		Partial<Record<"front" | "back", HTMLCanvasElement | null>>
+	>({});
 	const repaintFacesRef = useRef<(() => void) | null>(null);
 	const onCapture = useCallback(
-		(side: "front" | "back", canvas: HTMLCanvasElement | null) => {
+		(side: "front" | "back", canvas: HTMLCanvasElement | null | undefined) => {
 			artwork.current[side] = canvas;
 			repaintFacesRef.current?.();
 		},
@@ -1093,6 +1095,8 @@ const Lanyard = (props: LanyardProps) => {
 	const applyRef = useRef<(() => void) | null>(null);
 
 	settingsRef.current = {
+		hasFrontContent: props.frontContent != null,
+		hasBackContent: props.backContent != null,
 		frontImage: props.frontImage,
 		backImage: props.backImage,
 		imageFit: (props.imageFit ?? "cover") === "contain" ? "contain" : "cover",
@@ -1299,6 +1303,14 @@ const Lanyard = (props: LanyardProps) => {
 		let imageToken = 0;
 		const reducedMotion =
 			window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+
+		const facesReady = () => {
+			const s = settingsRef.current!;
+			return (
+				(!s.hasFrontContent || artwork.current.front !== undefined) &&
+				(!s.hasBackContent || artwork.current.back !== undefined)
+			);
+		};
 
 		const paintFaces = () => {
 			const s = settingsRef.current!;
@@ -1754,6 +1766,7 @@ const Lanyard = (props: LanyardProps) => {
 		};
 
 		const render = () => {
+			if (!facesReady()) return;
 			if (overlay) {
 				// Expand the camera's view around the grid slot, keeping its anchor and scale.
 				const slot = container.getBoundingClientRect();
@@ -1866,7 +1879,7 @@ const Lanyard = (props: LanyardProps) => {
 		};
 
 		const start = () => {
-			if (raf || !visible || !alive) return;
+			if (raf || !visible || !alive || !facesReady()) return;
 			last = performance.now();
 			raf = requestAnimationFrame(tick);
 		};

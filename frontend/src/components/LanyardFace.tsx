@@ -8,7 +8,7 @@ interface LanyardFaceProps {
 	readonly children: ReactNode;
 	readonly onCapture: (
 		side: "front" | "back",
-		canvas: HTMLCanvasElement | null,
+		canvas: HTMLCanvasElement | null | undefined,
 	) => void;
 }
 
@@ -64,7 +64,7 @@ export const LanyardFace = (props: LanyardFaceProps) => {
 			++revision;
 			observer.disconnect();
 			cancelAnimationFrame(frame);
-			props.onCapture(props.side, null);
+			props.onCapture(props.side, undefined);
 		};
 	}, [props.side, props.textureWidth, props.onCapture]);
 

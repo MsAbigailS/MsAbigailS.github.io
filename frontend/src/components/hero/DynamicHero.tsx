@@ -50,7 +50,7 @@ export const DynamicHero = () => {
 				frontContent={<LanyardFront name={me.name} />}
 				backContent={<LanyardBack stats={stats} />}
 				imageFit="cover"
-				cardColor="#ffffff"
+				cardColor="#121316"
 				orientation="portrait"
 				finish="glossy"
 				cornerRadius={0.3}

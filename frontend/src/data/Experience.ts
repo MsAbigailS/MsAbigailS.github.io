@@ -48,7 +48,7 @@ const startupExperiences: Experience[] = [
 				start: "Oct 2025",
 				end: "Jan 2026",
 				impacts: [
-					"Designed and deployed the company’s first enterprise B2B pilot using Pipecat and Hyperspell, handling architecture, full-stack development, and admin tooling; secured $80K ARR with 40% revenue share, enabling future expansion to 10+ enterprises",
+					"Designed and deployed the company’s first enterprise B2B pilot using Pipecat and Hyperspell, handling architecture, full-stack development, and admin tooling; secured $80K ARR, enabling future expansion to 10+ enterprises",
 					"Built the enterprise HR training AI pilot, creating 6 agents integrated with pre-generated demo videos and media enhancements; currently in client testing with company-wide rollout planned",
 					"Re-architected AI visual and voice pre-processing pipeline to be fully asynchronous with retries, increasing success rate from 88% to 100% and eliminating hanging jobs",
 				],
@@ -61,7 +61,7 @@ const startupExperiences: Experience[] = [
 		},
 		roles: [
 			{
-				title: "Lead Engineer",
+				title: "Founding Lead Engineer",
 				start: "Jan 2026",
 				end: null,
 				impacts: [

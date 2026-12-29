@@ -69,7 +69,7 @@ export const DynamicHero = () => {
 				overlay={desktop}
 				attachToPageTop={true}
 				intro={true}
-				introAngle={desktop ? undefined : Math.PI / 12}
+				introAngle={desktop ? -Math.PI / 24 : Math.PI / 12}
 			/>
 		</div>
 	);

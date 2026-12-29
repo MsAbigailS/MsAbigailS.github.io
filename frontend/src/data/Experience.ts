@@ -80,7 +80,7 @@ const traditionalExperience: Experience[] = [
 		},
 		roles: [
 			{
-				title: "",
+				title: "Software Engineer",
 				start: "Jun 2024",
 				end: "Jan 2025",
 				impacts: [

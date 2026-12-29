@@ -61,7 +61,7 @@ export const ExperienceCard = (props: ExperienceCardProps) => {
 								props.experience.company.name
 							)}
 						</h3>
-						{latestRole && (
+						{!!latestRole?.title && (
 							<div className="mt-1 flex flex-wrap gap-x-1.5 text-base text-text-primary/80">
 								<div className="font-semibold">Highest Role:</div>
 								<div className="font-bold text-accent">{latestRole.title}</div>
@@ -80,40 +80,50 @@ export const ExperienceCard = (props: ExperienceCardProps) => {
 					</div>
 				)}
 			</header>
-			{latestRole && (
-				<ol className="border-t border-text-primary/10 pt-6">
-					{props.experience.roles.map((role) => (
-						<li
-							key={`${role.start}-${role.title}`}
-							className="relative ml-2 pb-8 pl-4 before:absolute before:top-3.25 before:left-0 before:h-full before:w-0.5 before:bg-text-primary/10 last:pb-0 last:before:hidden sm:pl-8"
-						>
-							<span
-								aria-hidden="true"
-								className={`absolute left-px top-1.5 size-3.5 -translate-x-1/2 rounded-full border-2 border-accent ring-4 ring-background-secondary ${role.end === null ? "bg-accent" : "bg-background-primary"}`}
-							/>
-							<div className="flex flex-col gap-x-4 gap-y-1 sm:flex-row sm:items-baseline sm:justify-between">
-								<div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-									<h4 className="sub-title text-xl">{role.title}</h4>
-									{role.end === null && (
-										<Tag label="Current Role" variant="primary" />
-									)}
-								</div>
-								<p className="shrink-0 font-mono text-xs text-text-primary/80">
-									{dateRange(role.start, role.end)}
-								</p>
-							</div>
-							{role.impacts.length > 0 && (
-								<div className="mt-4">
-									<ul className="mt-2 list-none space-y-1 text-base leading-relaxed text-text-primary/85 sm:pl-5">
-										{role.impacts.map((impact) => (
-											<li key={impact}>{impact}</li>
-										))}
-									</ul>
-								</div>
-							)}
-						</li>
+			{latestRole &&
+			!latestRole.title &&
+			props.experience.roles.length === 1 ? (
+				<ul className="list-disc space-y-2 border-t border-text-primary/10 pt-6 pl-5 text-base leading-relaxed text-text-primary/85 marker:text-accent">
+					{latestRole.impacts.map((impact) => (
+						<li key={impact}>{impact}</li>
 					))}
-				</ol>
+				</ul>
+			) : (
+				latestRole && (
+					<ol className="border-t border-text-primary/10 pt-6">
+						{props.experience.roles.map((role) => (
+							<li
+								key={`${role.start}-${role.title}`}
+								className="relative ml-2 pb-8 pl-4 before:absolute before:top-3.25 before:left-0 before:h-full before:w-0.5 before:bg-text-primary/10 last:pb-0 last:before:hidden sm:pl-8"
+							>
+								<span
+									aria-hidden="true"
+									className={`absolute left-px top-1.5 size-3.5 -translate-x-1/2 rounded-full border-2 border-accent ring-4 ring-background-secondary ${role.end === null ? "bg-accent" : "bg-background-primary"}`}
+								/>
+								<div className="flex flex-col gap-x-4 gap-y-1 sm:flex-row sm:items-baseline sm:justify-between">
+									<div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+										<h4 className="sub-title text-xl">{role.title}</h4>
+										{role.end === null && (
+											<Tag label="Current Role" variant="primary" />
+										)}
+									</div>
+									<p className="shrink-0 font-mono text-xs text-text-primary/80">
+										{dateRange(role.start, role.end)}
+									</p>
+								</div>
+								{role.impacts.length > 0 && (
+									<div className="mt-4">
+										<ul className="mt-2 list-none space-y-1 text-base leading-relaxed text-text-primary/85 sm:pl-5">
+											{role.impacts.map((impact) => (
+												<li key={impact}>{impact}</li>
+											))}
+										</ul>
+									</div>
+								)}
+							</li>
+						))}
+					</ol>
+				)
 			)}
 		</Card>
 	);

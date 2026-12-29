@@ -8,7 +8,7 @@ interface SectionItemProps {
 }
 
 export const SectionItem = (props: SectionItemProps) => {
-	if (props.animate) {
+	if (props.animate === false) {
 		return <div className={props.className}>{props.children}</div>;
 	}
 	return (

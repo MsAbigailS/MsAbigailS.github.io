@@ -53,11 +53,11 @@ export const Card = (props: CardProps) => {
 				borderGlow={0.6}
 				proximity={80}
 				smoothing={0.3}
-				grain={0.5}
+				grain={0}
 				className={style}
 				flare={true}
 				style={undefined}
-				ambient={true}
+				ambient={false}
 			>
 				{props.header}
 				{props.children}

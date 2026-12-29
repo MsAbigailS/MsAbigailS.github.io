@@ -17,8 +17,7 @@ const accentAppearance = {
 };
 
 export type ButtonVariant =
-	| NonNullable<ComponentProps<typeof StyledButton>["variant"]>
-	| "accent";
+	NonNullable<ComponentProps<typeof StyledButton>["variant"]> | "accent";
 
 export interface ButtonProps {
 	label: string;

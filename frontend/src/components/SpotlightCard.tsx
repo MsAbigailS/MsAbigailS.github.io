@@ -200,7 +200,7 @@ const SpotlightCard = (props: SpotlightCardProps) => {
 
 		const tick = (now: number) => {
 			raf = 0;
-			if (!alive) return;
+			if (!alive || !state.visible) return;
 			const s = settingsRef.current;
 			const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
 			last = now;
@@ -264,7 +264,7 @@ const SpotlightCard = (props: SpotlightCardProps) => {
 		};
 
 		const wake = () => {
-			if (raf || !alive) return;
+			if (raf || !alive || !state.visible) return;
 			last = performance.now();
 			raf = requestAnimationFrame(tick);
 		};
@@ -391,7 +391,7 @@ const SpotlightCard = (props: SpotlightCardProps) => {
 			<span
 				ref={grainRef}
 				className="pointer-events-none absolute inset-0 -z-10 rounded-[inherit] bg-[length:160px_160px] opacity-0 mix-blend-overlay"
-				style={{ backgroundImage: NOISE }}
+				style={{ backgroundImage: props.grain ? NOISE : undefined }}
 				aria-hidden="true"
 			/>
 			{props.children}

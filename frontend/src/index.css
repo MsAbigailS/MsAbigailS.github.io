@@ -3,7 +3,7 @@
 @layer base {
 	/* Reserve the sticky header for both fragment links and keyboard focus. */
 	html {
-		@apply scroll-pt-36 md:scroll-pt-40;
+		@apply scroll-pt-20 md:scroll-pt-24;
 	}
 
 	:focus-visible {
@@ -28,7 +28,7 @@
 	}
 
 	.section {
-		@apply grid grid-cols-12 gap-4 lg:gap-7;
+		@apply grid grid-cols-12 gap-4 md:gap-5 lg:gap-7;
 	}
 
 	.tag {
@@ -40,7 +40,7 @@
 	}
 
 	.hero {
-		@apply mt-6 md:mt-25;
+		@apply mt-6 sm:mt-10 lg:mt-14;
 	}
 }
 

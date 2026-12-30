@@ -14,12 +14,12 @@ export const SectionItem = (props: SectionItemProps) => {
 	return (
 		<AnimatedContent
 			className={props.className}
-			distance={120}
-			duration={1.6}
+			distance={24}
+			duration={0.5}
 			animateOpacity={false}
-			ease="elastic.out(1, 0.55)"
+			ease="power2.out"
 			stagger={0.08}
-			once={false}
+			once={true}
 		>
 			{props.children}
 		</AnimatedContent>
@@ -34,30 +34,24 @@ interface SectionProps {
 	readonly index?: number;
 }
 
-const formatSubtitle = (title: string, subtitle: string, num: number) =>
-	`${num.toString().padStart(2, "0")}${title ? ` / ${subtitle}` : null}`;
-
 export const Section = (props: SectionProps) => (
 	<section
 		id={props.id}
 		aria-labelledby={`${props.id}-heading`}
-		className="mt-[clamp(2rem,4.4vw,4.125rem)] grid gap-5 lg:gap-7"
+		className="mt-section grid min-w-0 grid-cols-1 gap-6 md:gap-8"
 	>
-		<SectionItem>
-			<p className="tech-title text-accent text-sm">
-				{props.index
-					? formatSubtitle(props.title, props.subtitle, props.index)
-					: props.subtitle}
+		<header className="grid gap-3">
+			<p className="tech-title flex items-center gap-4 text-xs text-accent after:h-px after:grow after:bg-text-primary/15">
+				{props.index && `${String(props.index).padStart(2, "0")} / `}
+				{props.subtitle}
 			</p>
-		</SectionItem>
-		<SectionItem>
 			<h2
 				id={`${props.id}-heading`}
-				className="title text-text-primary text-4xl"
+				className="title text-balance text-4xl md:text-5xl"
 			>
 				{props.title}
 			</h2>
-		</SectionItem>
+		</header>
 		{props.children}
 	</section>
 );

@@ -1,23 +1,11 @@
+import { Trophy } from "lucide-react";
 import React, { lazy, useEffect, useState } from "react";
 import { useStats } from "@/hooks/useStats.tsx";
 
 const Lanyard = lazy(() => import("@/components/Lanyard.tsx"));
 const desktopMediaQuery = "(min-width: 48rem)";
-const Badge = (props: {
-	desktop: boolean;
-	stat: ReturnType<typeof useStats>["stats"][number];
-}) => (
-	<div className="flex h-full flex-col items-center justify-center gap-4 bg-background-primary text-center text-accent">
-		{props.stat.icon}
-		<span className="title text-8xl leading-none">{props.stat.stat}</span>
-		<span className="title text-3xl text-text-primary">{props.stat.name}</span>
-		<span className="mt-4 text-xl">
-			{props.desktop ? "Click" : "Tap"} to flip ↻
-		</span>
-	</div>
-);
 export const DynamicHero = () => {
-	const { stats } = useStats();
+	const { awardCount, outcomes } = useStats();
 	const [desktop, setDesktop] = useState<boolean | null>(null);
 	useEffect(() => {
 		const query = globalThis.matchMedia(desktopMediaQuery);
@@ -28,22 +16,48 @@ export const DynamicHero = () => {
 	}, []);
 
 	return (
-		<div className="relative max-md:mx-auto max-md:h-[clamp(17rem,75vw,22rem)] max-md:w-full max-md:max-w-md md:-top-12">
+		<div className="relative max-md:mx-auto max-md:h-[clamp(12rem,53vw,15rem)] max-md:w-full max-md:max-w-md md:-top-6 lg:-top-8">
 			{desktop !== null && (
 				<React.Suspense fallback={null}>
 					<Lanyard
 						faceLabels={[
-							`${stats[0].stat} featured awards`,
-							`${stats[1].stat} startup teams`,
+							`${awardCount} featured awards`,
+							outcomes
+								.map(({ value, label }) => `${value} ${label}`)
+								.join(", "),
 						]}
-						frontContent={<Badge desktop={desktop} stat={stats[0]} />}
-						backContent={<Badge desktop={desktop} stat={stats[1]} />}
+						frontContent={
+							<div className="flex h-full flex-col items-center justify-center gap-4 bg-background-primary text-center text-accent">
+								<Trophy size={32} />
+								<span className="title text-8xl leading-none">
+									{awardCount}
+								</span>
+								<span className="title text-3xl text-text-primary">
+									Featured awards
+								</span>
+								<span className="mt-3 text-xl">
+									{desktop ? "Click" : "Tap"} to flip ↻
+								</span>
+							</div>
+						}
+						backContent={
+							<div className="flex h-full flex-col justify-center divide-y divide-text-primary/20 bg-background-primary px-5 text-center">
+								{outcomes.map(({ value, label }) => (
+									<div key={label} className="py-5">
+										<div className="title text-4xl text-accent">{value}</div>
+										<div className="text-xl leading-tight text-text-primary">
+											{label}
+										</div>
+									</div>
+								))}
+							</div>
+						}
 						imageFit="cover"
 						cardColor="#121316"
 						orientation="portrait"
 						finish="glossy"
 						cornerRadius={0.3}
-						size={desktop ? 1 : 0.72}
+						size={desktop ? 0.94 : 0.8}
 						anchor="center"
 						topInset={desktop ? 0 : 24}
 						style={{ position: "absolute", inset: 0 }}

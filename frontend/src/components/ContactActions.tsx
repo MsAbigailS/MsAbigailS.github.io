@@ -22,7 +22,7 @@ export const ContactActions = ({ email }: { email: string }) => {
 	}
 	return (
 		<div className="flex max-w-full flex-wrap items-center gap-x-4 gap-y-2 font-inter text-sm">
-			<div className="flex min-w-0 max-w-full items-center rounded-xl bg-accent text-accent-foreground">
+			<div className="flex min-w-0 max-w-full items-center rounded-xl md:max-lg:mr-[25%] bg-accent text-accent-foreground">
 				<a
 					className="flex min-h-11 min-w-0 items-center gap-2 px-3 font-medium hover:underline"
 					href={`mailto:${email}`}

@@ -40,9 +40,9 @@ export const HeroCard = (props: { headingId?: string }) => {
 					{me.name}
 				</h1>
 				<p className="sub-title text-balance mt-2.5 text-2xl text-accent lg:text-3xl">
-					{me.title}
+					{me.title.replace("Full-Stack", "Full‑Stack")}
 				</p>
-				<p className="mt-4 text-body text-text-primary/85 lg:mt-6 lg:text-xl">
+				<p className="mt-4 text-body text-text-primary/85 lg:mt-6 lg:text-lg">
 					<Impact text={me.elevator} />
 				</p>
 			</div>

@@ -46,8 +46,8 @@ const startupExperiences: Experience[] = [
 				start: "Oct 2025",
 				end: "Jan 2026",
 				impacts: [
-					"Designed and deployed Happyverse’s first enterprise pilot with Pipecat and Hyperspell, securing $80K ARR.",
-					"Rebuilt the conversation pipeline for client sandboxes. The HR training pilot paired 6 agents with prerecorded videos and reached client testing before I left.",
+					"Rebuilt the entire conversational AI workflow in an isolated sandbox for an enterprise customer. I designed a dedicated frontend and deployed the sandbox separately on AWS ECS, securing $80K ARR.",
+					"Brought an HR training pilot to client testing with 6 agents and prerecorded videos.",
 					"Moved voice and visual processing to asynchronous jobs with retries, raising the observed success rate from 88% to 100%.",
 				],
 			},

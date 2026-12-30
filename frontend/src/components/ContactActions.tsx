@@ -1,71 +1,60 @@
-import { Check, Copy } from "lucide-react";
-import { useCallback, useEffect, useState } from "react";
-import { Button } from "@/components/Button.tsx";
+import { Check, Copy, Mail } from "lucide-react";
+import { useEffect, useState } from "react";
 import { useSocials } from "@/hooks/useSocials.tsx";
 
-const COPY_FEEDBACK_MS = 1500;
-
-type Social = ReturnType<typeof useSocials>["socials"][number];
-
-const SocialButton = ({ social }: { social: Social }) => {
-	const openLink = useCallback(() => {
-		window.open(social.link.url, "_blank", "noopener,noreferrer");
-	}, [social.link.url]);
-
-	return (
-		<Button
-			label={social.name}
-			icon={social.icon}
-			variant={social.variant}
-			onClick={openLink}
-			aria={`open ${social.link.anchor}`}
-			size="md"
-		/>
-	);
-};
-
-export const ContactActions = (props: { email: string }) => {
+export const ContactActions = ({ email }: { email: string }) => {
 	const { socials } = useSocials();
-	const [copyCount, setCopyCount] = useState<number>(0);
-	const copied: boolean = copyCount > 0;
-
+	const [feedback, setFeedback] = useState("");
 	useEffect(() => {
-		if (copyCount === 0) {
+		if (!feedback) {
 			return;
 		}
-		const timer = setTimeout(() => setCopyCount(0), COPY_FEEDBACK_MS);
+		const timer = setTimeout(() => setFeedback(""), 3500);
 		return () => clearTimeout(timer);
-	}, [copyCount]);
-
-	const handleCopyEmail = async () => {
+	}, [feedback]);
+	async function copyEmail() {
 		try {
-			await navigator.clipboard.writeText(props.email);
-			setCopyCount((count) => count + 1);
+			await navigator.clipboard.writeText(email);
+			setFeedback("Copied!");
 		} catch {
-			setCopyCount(0);
+			setFeedback("Copy unavailable. Select the address to copy it.");
 		}
-	};
+	}
 	return (
-		<div className="grid w-full grid-cols-2 items-center gap-2.5 max-md:[&>button]:min-h-11 max-md:[&>button]:px-3 max-md:[&>button:last-child]:col-span-full md:flex md:w-auto md:flex-wrap">
-			{socials.map((social) => (
-				<SocialButton key={social.name} social={social} />
+		<div className="flex max-w-full flex-wrap items-center gap-x-4 gap-y-2 font-inter text-sm">
+			<div className="flex min-w-0 max-w-full items-center rounded-xl bg-accent text-accent-foreground">
+				<a
+					className="flex min-h-11 min-w-0 items-center gap-2 px-3 font-medium hover:underline"
+					href={`mailto:${email}`}
+				>
+					<Mail className="size-4 shrink-0 max-sm:hidden" aria-hidden="true" />
+					<span className="[overflow-wrap:anywhere] select-text">{email}</span>
+				</a>
+				<button
+					type="button"
+					aria-label="Copy Email"
+					title="Copy email address"
+					onClick={copyEmail}
+					className="grid size-11 shrink-0 cursor-pointer place-items-center border-l border-current/20"
+				>
+					{feedback === "Copied!" ? <Check size={17} /> : <Copy size={17} />}
+				</button>
+			</div>
+			{socials.map(({ name, link, icon: Icon }) => (
+				<a
+					key={name}
+					href={link.url}
+					target="_blank"
+					rel="noopener noreferrer"
+					className="inline-flex min-h-11 items-center gap-2 hover:text-accent hover:underline"
+				>
+					<Icon aria-hidden="true" size={16} />
+					{name}
+				</a>
 			))}
-			<Button
-				label={copied ? "Copied!" : "Copy Email"}
-				aria="Copy Email"
-				icon={
-					<span
-						aria-hidden="true"
-						data-icon="inline-start"
-						className="inline-grid size-[1em] shrink-0 *:col-start-1 *:row-start-1 *:size-full motion-safe:*:transition-opacity motion-safe:*:duration-200"
-					>
-						<Copy className={copied ? "opacity-0" : "opacity-100"} />
-						<Check className={copied ? "opacity-100" : "opacity-0"} />
-					</span>
-				}
-				onClick={handleCopyEmail}
-				size="md"
-			/>
+			<span role="status" className="basis-full text-accent empty:hidden">
+				{feedback}
+			</span>
 		</div>
 	);
 };

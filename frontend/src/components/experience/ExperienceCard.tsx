@@ -1,30 +1,13 @@
 import { Card } from "@/components/Card.tsx";
+import { Impact } from "@/components/Impact.tsx";
 import { Monogram } from "@/components/Monogram.tsx";
 import { Tag } from "@/components/Tag.tsx";
 import type { Experience } from "@/data/Experience.ts";
-import { monthIndex, monthsPerYear } from "@/lib/monthIndex.ts";
+import { monthIndex } from "@/lib/monthIndex.ts";
 
 interface ExperienceCardProps {
 	readonly experience: Experience;
 }
-
-const tenure = (start: string, end: string | null) => {
-	const now = new Date();
-	const lastMonth =
-		end === null
-			? now.getFullYear() * monthsPerYear + now.getMonth()
-			: monthIndex(end);
-	const totalMonths = lastMonth - monthIndex(start) + 1;
-	const years = Math.floor(totalMonths / monthsPerYear);
-	const remainder = totalMonths % monthsPerYear;
-
-	return [
-		years > 0 && `${years} ${years === 1 ? "yr" : "yrs"}`,
-		remainder > 0 && `${remainder} ${remainder === 1 ? "mo" : "mos"}`,
-	]
-		.filter(Boolean)
-		.join(" ");
-};
 
 const dateRange = (start: string, end: string | null) =>
 	start === end ? start : `${start} — ${end ?? "Present"}`;
@@ -61,9 +44,8 @@ export const ExperienceCard = (props: ExperienceCardProps) => {
 								props.experience.company.name
 							)}
 						</h3>
-						{!!latestRole?.title && (
+						{props.experience.roles.length === 1 && latestRole?.title && (
 							<div className="mt-1 flex flex-wrap gap-x-1.5 text-base text-text-primary/80">
-								<div className="font-semibold">Highest Role:</div>
 								<div className="font-bold text-accent">{latestRole.title}</div>
 							</div>
 						)}
@@ -74,18 +56,15 @@ export const ExperienceCard = (props: ExperienceCardProps) => {
 						<p className="sub-title text-base text-accent">
 							{dateRange(firstRole.start, latestRole.end)}
 						</p>
-						<p className="mt-1 font-mono text-xs text-text-primary/80">
-							{tenure(firstRole.start, latestRole.end)} total
-						</p>
 					</div>
 				)}
 			</header>
-			{latestRole &&
-			!latestRole.title &&
-			props.experience.roles.length === 1 ? (
+			{latestRole && props.experience.roles.length === 1 ? (
 				<ul className="list-disc space-y-2 border-t border-text-primary/10 pt-6 pl-5 text-base leading-relaxed text-text-primary/85 marker:text-accent">
 					{latestRole.impacts.map((impact) => (
-						<li key={impact}>{impact}</li>
+						<li key={impact}>
+							<Impact text={impact} />
+						</li>
 					))}
 				</ul>
 			) : (
@@ -115,7 +94,9 @@ export const ExperienceCard = (props: ExperienceCardProps) => {
 									<div className="mt-4">
 										<ul className="mt-2 list-none space-y-1 text-base leading-relaxed text-text-primary/85 sm:pl-5">
 											{role.impacts.map((impact) => (
-												<li key={impact}>{impact}</li>
+												<li key={impact}>
+													<Impact text={impact} />
+												</li>
 											))}
 										</ul>
 									</div>

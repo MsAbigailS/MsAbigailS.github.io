@@ -12,7 +12,10 @@ export const Hero = () => {
 			className="hero section max-md:gap-y-0"
 			aria-labelledby={headingId}
 		>
-			<SectionItem className="col-span-full flex flex-col *:flex-1 max-md:relative max-md:z-10 md:col-span-8">
+			<SectionItem
+				animate={false}
+				className="col-span-full flex flex-col *:flex-1 max-md:relative max-md:z-10 md:col-span-8"
+			>
 				<HeroCard headingId={headingId} />
 			</SectionItem>
 			<SectionItem

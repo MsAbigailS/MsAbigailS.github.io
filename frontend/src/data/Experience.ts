@@ -28,9 +28,8 @@ const startupExperiences: Experience[] = [
 				start: "Jul 2025",
 				end: "Aug 2025",
 				impacts: [
-					"Developed the AI visuals and voices management platform, supporting creation, organization, and status tracking for 2,800+ assets used by all users",
-					"Implemented webpage-aware AI context ingestion system for embedded deployments, enabling live conversations to dynamically reference host webpage content",
-					"Established company-wide data standards by automating naming and normalization across 10 tables, eliminating inconsistent records and enforcing a single source of truth",
+					"Built a platform to create, organize, and track the status of 2,800+ assets, including AI voices and visuals.",
+					"Enabled embedded AI agents to reference content from the host webpage during live conversations.",
 				],
 			},
 			{
@@ -38,9 +37,8 @@ const startupExperiences: Experience[] = [
 				start: "Aug 2025",
 				end: "Oct 2025",
 				impacts: [
-					"Built resilient video call fallback system that automatically downgrades failed or capacity-limited calls to voice-only, preventing 50% of early user drop-offs",
-					"Developed AI-driven data collection framework generating structured objects from builder wizard interactions, enabling extraction of actionable insights like interview screening attributes",
-					"Designed agentic AI systems for live call management, including automatic call termination and silent contextual updates, reducing capacity usage and enabling AI to act on contextual information",
+					"Built a voice-only fallback when video calls failed or capacity ran out, preventing 50% of early drop-offs.",
+					"Built most of the tooling for live conversations, including automatic call termination and context updates that didn’t interrupt the speaker.",
 				],
 			},
 			{
@@ -48,9 +46,9 @@ const startupExperiences: Experience[] = [
 				start: "Oct 2025",
 				end: "Jan 2026",
 				impacts: [
-					"Designed and deployed the company’s first enterprise B2B pilot using Pipecat and Hyperspell, handling architecture, full-stack development, and admin tooling; secured $80K ARR, enabling future expansion to 10+ enterprises",
-					"Built the enterprise HR training AI pilot, creating 6 agents integrated with pre-generated demo videos and media enhancements; currently in client testing with company-wide rollout planned",
-					"Re-architected AI visual and voice pre-processing pipeline to be fully asynchronous with retries, increasing success rate from 88% to 100% and eliminating hanging jobs",
+					"Designed and deployed Happyverse’s first enterprise pilot with Pipecat and Hyperspell, securing $80K ARR.",
+					"Rebuilt the conversation pipeline for client sandboxes. The HR training pilot paired 6 agents with prerecorded videos and reached client testing before I left.",
+					"Moved voice and visual processing to asynchronous jobs with retries, raising the observed success rate from 88% to 100%.",
 				],
 			},
 		],
@@ -65,8 +63,9 @@ const startupExperiences: Experience[] = [
 				start: "Jan 2026",
 				end: null,
 				impacts: [
-					"Owned the design and development of the platform from the ground up as the initial engineer, defining the system architecture and building the frontend, backend, and database.",
-					"Led the technical portion of prospective client pitches alongside the CEO, demoing the platform, answering technical questions, and outlining engineering milestones and the product roadmap.",
+					"Built a B2B SaaS platform from scratch as the only full-time engineer, bringing the development schedule forward by 8+ months.",
+					"Designed the frontend, backend and database with TypeScript and Python. I run the development and production environments on AWS and own application security.",
+					"I set the engineering roadmap, lead customer demos, and manage and mentor a junior engineer through planning and code reviews.",
 				],
 			},
 		],
@@ -84,8 +83,8 @@ const traditionalExperience: Experience[] = [
 				start: "Jun 2024",
 				end: "Jan 2025",
 				impacts: [
-					"Developed weekly completions report, consolidating large-volume daily data from SQL Database to deliver actionable insights for the completions team",
-					"Developed and delivered the first merged Pioneer-Exxon completions report, validating early data migration and integration efforts across both organizations",
+					"Built the first combined Pioneer and ExxonMobil completions report to validate the data migration after the merger.",
+					"Consolidated daily SQL data into a weekly report for the completions team.",
 				],
 			},
 		],

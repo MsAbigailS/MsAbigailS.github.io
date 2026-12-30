@@ -8,6 +8,7 @@ import {
 import { Card } from "@/components/Card.tsx";
 import type { Project } from "@/data/Projects.ts";
 import { useAwards } from "@/hooks/useAwards.tsx";
+import { ProjectGallery } from "./ProjectGallery.tsx";
 
 export const ProjectCard = (props: { project: Project }) => {
 	const { awards } = useAwards();
@@ -23,12 +24,20 @@ export const ProjectCard = (props: { project: Project }) => {
 							aria-hidden="true"
 							className="size-2 rounded-full bg-current"
 						/>
-						{props.project.status}
+						{props.project.status === "Completed"
+							? "Prototype"
+							: props.project.status}
 					</span>
 					<span className="font-mono text-xs text-text-primary/80">
 						{props.project.context}
 					</span>
 				</header>
+				{props.project.previews !== undefined && (
+					<ProjectGallery
+						title={props.project.title}
+						previews={props.project.previews}
+					/>
+				)}
 
 				<div>
 					<h3 className="title text-3xl">
@@ -95,17 +104,18 @@ export const ProjectCard = (props: { project: Project }) => {
 						{props.project.showcaseUrl ? "View on Devpost" : "View on GitHub"}
 						<Eye aria-hidden="true" className="size-4" />
 					</a>
-					{props.project.showcaseUrl !== undefined && (
-						<a
-							href={props.project.repositoryUrl}
-							target="_blank"
-							rel="noopener noreferrer"
-							aria-label={`View source code for ${props.project.title} on GitHub`}
-							className="inline-flex size-9 items-center justify-center rounded text-text-primary/80 hover:text-accent"
-						>
-							<SquareTerminal aria-hidden="true" className="size-5" />
-						</a>
-					)}
+					{props.project.showcaseUrl !== undefined &&
+						props.project.repositoryUrl !== undefined && (
+							<a
+								href={props.project.repositoryUrl}
+								target="_blank"
+								rel="noopener noreferrer"
+								aria-label={`View source code for ${props.project.title} on GitHub`}
+								className="inline-flex size-9 items-center justify-center rounded text-text-primary/80 hover:text-accent"
+							>
+								<SquareTerminal aria-hidden="true" className="size-5" />
+							</a>
+						)}
 				</footer>
 			</Card>
 		</article>

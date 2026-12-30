@@ -16,11 +16,11 @@ export default {
 			},
 			spacing: {
 				gutter: "clamp(1rem, 5.625vw, 5.25rem)",
-				section: "clamp(4rem, 8.3vw, 7.75rem)",
-				"card-inset": "clamp(1.5rem, 3.85vw, 3.625rem)",
+				section: "clamp(3rem, 6vw, 5rem)",
+				"card-inset": "clamp(1.5rem, 3vw, 2.875rem)",
 			},
 			maxWidth: {
-				content: "82.5rem",
+				content: "70rem",
 				reading: "65ch",
 			},
 			fontFamily: {

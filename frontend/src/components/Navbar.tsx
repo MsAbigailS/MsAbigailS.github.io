@@ -1,39 +1,34 @@
-import { Monogram } from "@/components/Monogram.tsx";
 import { sectionIds } from "@/data/sections.ts";
 import { useMe } from "@/hooks/useMe.tsx";
 
-const sections = Object.entries(sectionIds);
-
 export const Navbar = () => {
 	const { name } = useMe();
-	const initial = name.charAt(0);
-	const [, ...surname] = name.split(" ");
-	const displayName = surname.length
-		? [`${initial}.`, ...surname].join(" ")
-		: name;
-
 	return (
-		<header className="sticky top-2 z-30 grid items-center rounded-md bg-background-secondary px-3 py-1 md:top-10 md:flex md:gap-x-12 md:py-4 md:pr-4 md:pl-8">
+		<header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-2 border-b border-text-primary/15 bg-background-primary/95 backdrop-blur-md md:h-20">
 			<a
-				aria-label={name}
-				className="title flex w-full items-center gap-2 rounded-lg text-xl max-md:min-h-11"
 				href={`#${sectionIds.About}`}
+				className="title flex min-h-11 items-center text-xl hover:text-accent sm:text-2xl"
 			>
-				<Monogram monogram={initial} variant="compact" />
-				{displayName}
+				<span className="sm:hidden">
+					{name
+						.split(" ")
+						.map((word) => word.charAt(0))
+						.join("")}
+					<span className="sr-only"> — {name}</span>
+				</span>
+				<span className="max-sm:hidden">{name}</span>
 			</a>
-
 			<nav
 				aria-label="Main navigation"
-				className="flex w-full items-center justify-between gap-x-1 text-sm text-text-primary/75 md:justify-center md:gap-x-7 md:text-base"
+				className="flex items-center gap-2 text-[0.8rem] text-text-primary/85 min-[370px]:gap-4 min-[370px]:text-sm sm:gap-7 md:gap-9"
 			>
-				{sections.map(([section, id]) => (
+				{Object.entries(sectionIds).map(([label, id]) => (
 					<a
-						key={section}
-						className="flex items-center justify-center rounded-sm py-1 hover:text-accent focus-visible:text-accent max-md:min-h-11 max-md:min-w-11 max-md:px-1"
+						className="inline-flex min-h-11 items-center hover:text-accent focus-visible:text-accent"
+						key={id}
 						href={`#${id}`}
 					>
-						{section}
+						{label}
 					</a>
 				))}
 			</nav>

@@ -14,10 +14,10 @@ interface Me {
 export const me: Me = {
 	name: "Abigail Smith",
 	email: "msabigailrsmith@gmail.com",
-	title: "Fullstack Engineer",
-	tag: "Open to collaborating",
+	title: "Founding Engineer · Full‑Stack & Applied AI",
+	tag: "Let’s talk engineering",
 	elevator:
-		"Shipping fast, resilient products from zero to one at early-stage startups. Obsessed with clean architecture, sub-50ms interactions, and developer tooling.",
+		"As my team’s first full-time engineer, I built our B2B SaaS platform from scratch. Previously, I led AI engineering at Happyverse, where my custom enterprise sandbox secured $80K ARR.",
 	location: {
 		city: "San Francisco",
 		state: "CA",

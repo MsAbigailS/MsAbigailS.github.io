@@ -1,28 +1,22 @@
 import { ExperienceCard } from "@/components/experience/ExperienceCard.tsx";
-import { Section, SectionItem } from "@/components/sections/Section.tsx";
+import { Section } from "@/components/sections/Section.tsx";
 import { sectionIds } from "@/data/sections.ts";
 import { useExperiences } from "@/hooks/useExperience.tsx";
 
 export const ExperienceSection = (props: { index?: number }) => {
-	const experiences: ReturnType<typeof useExperiences> = useExperiences();
-
+	const { experience } = useExperiences();
 	return (
 		<Section
 			id={sectionIds.Experience}
 			title="Experience"
-			subtitle="career"
+			subtitle="Career"
 			index={props.index}
 		>
-			{experiences.experience.startup.map((entry) => (
-				<SectionItem key={entry.company.name}>
-					<ExperienceCard experience={entry} />
-				</SectionItem>
-			))}
-			{experiences.experience.traditional.map((entry) => (
-				<SectionItem key={entry.company.name}>
-					<ExperienceCard experience={entry} />
-				</SectionItem>
-			))}
+			<div className="divide-y divide-text-primary/15 border-y border-text-primary/15">
+				{[...experience.startup, ...experience.traditional].map((entry) => (
+					<ExperienceCard key={entry.company.name} experience={entry} />
+				))}
+			</div>
 		</Section>
 	);
 };

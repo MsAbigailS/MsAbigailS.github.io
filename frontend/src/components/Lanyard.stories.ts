@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { createElement } from "react";
-import { expect, waitFor } from "storybook/test";
+import { expect, userEvent, waitFor } from "storybook/test";
 import Lanyard from "./Lanyard.tsx";
 
 const meta = {
@@ -18,6 +18,20 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Portrait: Story = {};
+
+export const KeyboardFlip: Story = {
+	args: { intro: false, faceLabels: ["Front", "Back"] },
+	play: async ({ canvas }) => {
+		const flip = canvas.getByRole("button");
+		flip.focus();
+		await userEvent.keyboard(" ");
+		await expect(flip).toHaveAttribute("aria-pressed", "true");
+		await expect(flip).toHaveTextContent("Back");
+		await userEvent.keyboard("{Enter}");
+		await expect(flip).toHaveAttribute("aria-pressed", "false");
+		await expect(flip).toHaveTextContent("Front");
+	},
+};
 export const Landscape: Story = { args: { orientation: "landscape" } };
 
 export const WithoutWebGL: Story = {

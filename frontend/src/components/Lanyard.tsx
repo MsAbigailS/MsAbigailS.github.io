@@ -35,6 +35,7 @@ interface PathLike {
 }
 
 export interface LanyardProps {
+	faceLabels?: readonly [string, string];
 	frontContent?: ReactNode;
 	backContent?: ReactNode;
 	overlay?: boolean;
@@ -1069,6 +1070,8 @@ const stepSimulation = (
 };
 
 const Lanyard = (props: LanyardProps) => {
+	const [showBack, setShowBack] = useState(false);
+	const keyboardFlip = useRef<(() => void) | null>(null);
 	const [contextLost, setContextLost] = useState(false);
 	const overlay = props.overlay ?? false;
 	const attachToPageTop = props.attachToPageTop ?? false;
@@ -1414,9 +1417,11 @@ const Lanyard = (props: LanyardProps) => {
 				frameView();
 				if (!placed) {
 					placeHanging(sim, layout, s.intro && !reducedMotion, s.introAngle);
+					setShowBack(false);
 					placed = true;
 				} else if (layoutKey !== applied.layoutKey) {
 					placeHanging(sim, layout, false);
+					setShowBack(false);
 				}
 			}
 
@@ -1860,6 +1865,7 @@ const Lanyard = (props: LanyardProps) => {
 			) {
 				sim.grab = null;
 				placeHanging(sim, layout, false);
+				setShowBack(false);
 			}
 			render();
 			if (
@@ -1925,8 +1931,13 @@ const Lanyard = (props: LanyardProps) => {
 			}
 			sim.turn = sim.turn === 0 ? Math.PI * direction : 0;
 			body.angular.addScaledVector(up, FLIP_SPIN * direction);
+			setShowBack(sim.turn !== 0);
 		};
 
+		keyboardFlip.current = () => {
+			flip(sim.body.position);
+			start();
+		};
 		const onPointerDown = (event: PointerEvent) => {
 			if (activePointerId !== null || event.button !== 0) return;
 			toPointer(event);
@@ -2064,6 +2075,7 @@ const Lanyard = (props: LanyardProps) => {
 			document.removeEventListener("visibilitychange", onVisibility);
 			hitArea.removeEventListener("pointerdown", onPointerDown);
 			hitArea.removeEventListener("pointermove", onPointerMove);
+			keyboardFlip.current = null;
 			hitArea.removeEventListener("pointerup", onPointerUp);
 			hitArea.removeEventListener("pointercancel", onPointerUp);
 			hitArea.removeEventListener("lostpointercapture", onPointerUp);
@@ -2139,6 +2151,19 @@ const Lanyard = (props: LanyardProps) => {
 			className={`relative w-full h-full overflow-hidden ${props.className ?? ""}`.trim()}
 			style={props.style}
 		>
+			{interactive && (
+				<button
+					type="button"
+					className="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:top-3 focus-visible:left-1/2 focus-visible:z-30 focus-visible:-translate-x-1/2 focus-visible:rounded-md focus-visible:bg-accent focus-visible:px-3 focus-visible:py-2 focus-visible:text-accent-foreground"
+					aria-pressed={showBack}
+					onClick={() => keyboardFlip.current?.()}
+				>
+					Flip badge{" "}
+					{props.faceLabels && (
+						<span aria-live="polite"> · {props.faceLabels[showBack ? 1 : 0]}</span>
+					)}
+				</button>
+			)}
 			{props.frontContent != null && (
 				<LanyardFace
 					side="front"

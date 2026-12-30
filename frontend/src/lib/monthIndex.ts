@@ -13,7 +13,7 @@ const months = [
 	"Dec",
 ];
 
-export const monthsPerYear = months.length;
+const monthsPerYear = months.length;
 
 export const monthIndex = (date: string) => {
 	const [month, year] = date.split(" ");

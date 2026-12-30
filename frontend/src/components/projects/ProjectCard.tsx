@@ -29,6 +29,19 @@ export const ProjectCard = (props: { project: Project }) => {
 						{props.project.context}
 					</span>
 				</header>
+				{props.project.previews !== undefined && (
+					<div className="flex aspect-[2/1] items-center justify-center gap-3 overflow-hidden rounded-xl bg-gradient-to-br from-[#35425b] to-[#171b23] p-3">
+						{props.project.previews.map((image) => (
+							<img
+								key={image.file}
+								loading="lazy"
+								className="h-full min-w-0 rounded-md object-contain shadow-lg"
+								src={`/${image.file}`}
+								alt={image.alt}
+							/>
+						))}
+					</div>
+				)}
 
 				<div>
 					<h3 className="title text-3xl">
@@ -95,17 +108,18 @@ export const ProjectCard = (props: { project: Project }) => {
 						{props.project.showcaseUrl ? "View on Devpost" : "View on GitHub"}
 						<Eye aria-hidden="true" className="size-4" />
 					</a>
-					{props.project.showcaseUrl !== undefined && (
-						<a
-							href={props.project.repositoryUrl}
-							target="_blank"
-							rel="noopener noreferrer"
-							aria-label={`View source code for ${props.project.title} on GitHub`}
-							className="inline-flex size-9 items-center justify-center rounded text-text-primary/80 hover:text-accent"
-						>
-							<SquareTerminal aria-hidden="true" className="size-5" />
-						</a>
-					)}
+					{props.project.showcaseUrl !== undefined &&
+						props.project.repositoryUrl !== undefined && (
+							<a
+								href={props.project.repositoryUrl}
+								target="_blank"
+								rel="noopener noreferrer"
+								aria-label={`View source code for ${props.project.title} on GitHub`}
+								className="inline-flex size-9 items-center justify-center rounded text-text-primary/80 hover:text-accent"
+							>
+								<SquareTerminal aria-hidden="true" className="size-5" />
+							</a>
+						)}
 				</footer>
 			</Card>
 		</article>

@@ -14,12 +14,22 @@ export const ProjectsSection = (props: { index: number }) => {
 			index={props.index}
 		>
 			<div className="grid gap-6 lg:grid-cols-2">
-				{projects.map((project) => (
+				{projects.slice(0, 2).map((project) => (
 					<SectionItem key={project.title} className="grid min-w-0">
 						<ProjectCard project={project} />
 					</SectionItem>
 				))}
 			</div>
+			<details>
+				<summary className="cursor-pointer py-3 font-medium text-accent">
+					More hackathon projects ({projects.length - 2})
+				</summary>
+				<div className="mt-4 grid gap-6 lg:grid-cols-2">
+					{projects.slice(2).map((project) => (
+						<ProjectCard key={project.title} project={project} />
+					))}
+				</div>
+			</details>
 		</Section>
 	);
 };

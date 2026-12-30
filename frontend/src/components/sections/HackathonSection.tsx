@@ -4,17 +4,25 @@ import { sectionIds } from "@/data/sections.ts";
 import { useAwards } from "@/hooks/useAwards.tsx";
 
 export const HackathonSection = (props: { index: number }) => {
-	const { awards, total } = useAwards();
+	const { awards } = useAwards();
+	const winners = awards.filter(
+		(award, index) =>
+			awards.findIndex(
+				(other) =>
+					other.hackathon === award.hackathon &&
+					other.project === award.project,
+			) === index,
+	);
 
 	return (
 		<Section
 			id={sectionIds.Awards}
-			title={`${total} Hackathon Awards`}
+			title="Selected Hackathon Awards"
 			subtitle="Recognition"
 			index={props.index}
 		>
 			<ul className="grid grid-cols-1 gap-5 sm:auto-rows-fr sm:has-[>li:nth-child(2)]:grid-cols-2 xl:gap-7">
-				{awards.map((award) => (
+				{winners.map((award) => (
 					<li
 						key={`${award.hackathon}-${award.project}-${award.name}`}
 						className="min-w-0 last:odd:col-span-full"

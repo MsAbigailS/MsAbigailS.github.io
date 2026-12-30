@@ -5,55 +5,45 @@ export interface Project {
 	readonly context: string;
 	readonly highlights: string[];
 	readonly techstack: string[];
-	readonly repositoryUrl: string;
+	readonly repositoryUrl?: string;
+	readonly previews?: { file: string; alt: string }[];
 	readonly showcaseUrl?: string;
 }
 
 export const projects: Project[] = [
 	{
 		title: "MedMate",
+		previews: [
+			{ file: "MedMate3.jpg", alt: "Medication search" },
+			{ file: "MedMate10.jpg", alt: "Consultation summary and next steps" },
+			{ file: "MedMate13.jpg", alt: "Prescription list" },
+		],
 		summary:
 			"A mobile health journal for keeping track of prescriptions and conversations with doctors.",
 		status: "Completed",
 		context: "Axxess Hackathon",
 		highlights: [
-			"Record consultations and turn them into readable summaries.",
-			"Translate care instructions across more than 40 languages.",
+			"When RFID hardware failed, we switched to recording visits on a phone and generating summaries with GPT.",
+			"The React Native app translates care instructions into more than 40 languages and tracks prescriptions.",
 		],
 		techstack: ["React Native", "Python", "Flask", "GPT"],
-		repositoryUrl: "https://github.com/NicholasZolton/AxxessHackathonApp2023",
 		showcaseUrl: "https://devpost.com/software/healai-v7o852",
 	},
 	{
-		title: "Job Application Tracker",
-		summary:
-			"A dashboard for tracking job applications throughout a job search.",
-		status: "In progress",
-		context: "Personal project",
-		highlights: [
-			"Add, edit, and remove applications as the search progresses.",
-			"Scan applications in a summary table or expand a card for details.",
-		],
-		techstack: [
-			"MongoDB",
-			"Vue",
-			"Vite",
-			"Bootstrap",
-			"Express",
-			"Axios",
-			"Figma",
-		],
-		repositoryUrl: "https://github.com/MsAbigailS/JobTracker",
-	},
-	{
 		title: "Redwood",
+		previews: [
+			{
+				file: "Redwood6.jpg",
+				alt: "Redwood’s interactive graph of related concepts extracted from a PDF",
+			},
+		],
 		summary:
 			"A study tool that turns textbooks and research papers into interactive learning trees.",
 		status: "Completed",
 		context: "HackPrinceton",
 		highlights: [
-			"Explore linked concepts and mark topics as learned.",
-			"Ask an AI tutor questions about the uploaded material.",
+			"Extracted key terms from PDFs and linked them in a directed graph so readers could explore prerequisites.",
+			"Large documents exceeded our local GPU capacity, so we ran the extraction pipeline in Docker on a remote GPU.",
 		],
 		techstack: [
 			"Svelte",
@@ -61,8 +51,8 @@ export const projects: Project[] = [
 			"Python",
 			"TypeScript",
 			"OpenAI",
-			"Spacy",
-			"FAST API",
+			"spaCy",
+			"FastAPI",
 		],
 		repositoryUrl: "https://github.com/hampster2018/HackPrinceton",
 		showcaseUrl: "https://devpost.com/software/redwood",
@@ -74,8 +64,8 @@ export const projects: Project[] = [
 		status: "Completed",
 		context: "HackRice",
 		highlights: [
-			"Create plans by voice and review upcoming tasks on a dashboard.",
-			"Earn points for meeting personal sustainability goals.",
+			"Combined energy use, carbon cost and availability to recommend when to run household tasks.",
+			"Presented the schedule as a daily plan with voice input and progress tracking.",
 		],
 		techstack: [
 			"React Native",
@@ -95,8 +85,8 @@ export const projects: Project[] = [
 		status: "Completed",
 		context: "HackUTA",
 		highlights: [
-			"Estimate when maintenance is due and send personalized SMS reminders.",
-			"Call a voice hotline to ask questions about upcoming service.",
+			"Used driving data to predict maintenance needs and sent drivers an invitation by SMS.",
+			"Google Voice couldn’t automate the call flow we needed, so we routed the audio to Whisper through a virtual stream.",
 		],
 		techstack: [
 			"GPT",
@@ -106,7 +96,6 @@ export const projects: Project[] = [
 			"React Native",
 			"Twilio",
 		],
-		repositoryUrl: "https://github.com/TimothyNaumov/HackUTA2023-Dashboard",
 		showcaseUrl: "https://devpost.com/software/blinkedin-mqo4rp",
 	},
 	{
@@ -116,8 +105,8 @@ export const projects: Project[] = [
 		status: "Completed",
 		context: "WEHack",
 		highlights: [
-			"Explore recommended properties on Google Maps.",
-			"Enter a property's details to get a valuation from a custom machine learning model.",
+			"Mapped recommended properties and estimated their value from local income and housing data.",
+			"A small, regionally biased dataset made data cleaning and feature selection critical.",
 		],
 		techstack: [
 			"Flask",
@@ -140,8 +129,8 @@ export const projects: Project[] = [
 		status: "Completed",
 		context: "HackAI",
 		highlights: [
-			"Generate prediction prompts as the game unfolds.",
-			"Track points on the leaderboard and redeem them for rewards.",
+			"Used a neural network to estimate win probabilities for pregame and live predictions.",
+			"Connected predictions to a live leaderboard and a points-based rewards system.",
 		],
 		techstack: [
 			"AWS",
@@ -162,8 +151,8 @@ export const projects: Project[] = [
 		status: "Completed",
 		context: "HackSMU",
 		highlights: [
-			"Inspect HVAC and elevator diagnostics in a live building model.",
-			"Send SMS alerts for urgent faults and track service tasks.",
+			"Mapped HVAC and elevator diagnostics onto a 3D building model and prioritized repairs by severity.",
+			"With limited live sensor data, we cleaned historical records to model equipment failures.",
 		],
 		techstack: [
 			"Three.js",

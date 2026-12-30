@@ -1,6 +1,18 @@
-import { toCanvas } from "html-to-image";
+import { getFontEmbedCSS, toCanvas } from "html-to-image";
 import { type ReactNode, useEffect, useRef } from "react";
 
+// Both faces share the same font families. Capture their common parent once.
+const fontCache = new WeakMap<HTMLElement, Promise<string>>();
+function embeddedFonts(face: HTMLElement) {
+	const container = face.parentElement?.parentElement ?? face;
+	let css = fontCache.get(container);
+	if (!css) {
+		css = getFontEmbedCSS(container);
+		fontCache.set(container, css);
+		css.catch(() => fontCache.delete(container));
+	}
+	return css;
+}
 interface LanyardFaceProps {
 	readonly side: "front" | "back";
 	readonly aspectRatio: string;
@@ -38,6 +50,7 @@ export const LanyardFace = (props: LanyardFaceProps) => {
 						return;
 					}
 					const canvas = await toCanvas(face, {
+						fontEmbedCSS: await embeddedFonts(face),
 						pixelRatio: props.textureWidth / face.clientWidth,
 					});
 					if (current === revision) {

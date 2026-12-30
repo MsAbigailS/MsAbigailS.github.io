@@ -1,14 +1,34 @@
 @import "tailwindcss" source("../src");
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/geist";
-@import "@fontsource-variable/inter/standard.css";
-@import "@fontsource-variable/inter/standard-italic.css";
-@import "@fontsource-variable/jetbrains-mono";
-@import "@fontsource-variable/jetbrains-mono/wght-italic.css";
-@import "@fontsource-variable/newsreader/standard.css";
-@import "@fontsource-variable/newsreader/standard-italic.css";
-
+@font-face {
+	font-family: "Inter Variable";
+	font-weight: 100 900;
+	font-display: swap;
+	src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2")
+		format("woff2");
+}
+@font-face {
+	font-family: "JetBrains Mono Variable";
+	font-weight: 100 800;
+	font-display: swap;
+	src: url("@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2")
+		format("woff2");
+}
+@font-face {
+	font-family: "Newsreader Variable";
+	font-weight: 200 800;
+	font-display: swap;
+	src: url("@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2")
+		format("woff2");
+}
+@font-face {
+	font-family: "Geist Variable";
+	font-weight: 100 900;
+	font-display: swap;
+	src: url("@fontsource-variable/geist/files/geist-latin-wght-normal.woff2")
+		format("woff2");
+}
 @config "../tailwind.config.ts";
 @custom-variant dark (&:is(.dark *));
 

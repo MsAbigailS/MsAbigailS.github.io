@@ -10,18 +10,18 @@ interface Stats {
 }
 
 interface UseStatsResponse {
-	readonly stats: Stats[];
+	readonly stats: [Stats, Stats];
 }
 
 export const useStats = (): UseStatsResponse => ({
 	stats: [
 		{
-			name: "Recognition",
+			name: "Featured awards",
 			stat: `${awards.length}`,
 			icon: <Trophy />,
 		},
 		{
-			name: "Startup",
+			name: "Startup teams",
 			stat: `${experiences.startup.length}`,
 			icon: <Rocket />,
 		},

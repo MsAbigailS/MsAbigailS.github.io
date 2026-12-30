@@ -1,5 +1,11 @@
 import { ArrowLeft, ArrowRight, Expand, X } from "lucide-react";
-import { type KeyboardEvent, type MouseEvent, useRef, useState } from "react";
+import {
+	type KeyboardEvent,
+	type MouseEvent,
+	useCallback,
+	useRef,
+	useState,
+} from "react";
 import type { Project } from "@/data/Projects.ts";
 
 export function ProjectGallery({
@@ -12,13 +18,13 @@ export function ProjectGallery({
 	const dialog = useRef<HTMLDialogElement>(null);
 	const [index, setIndex] = useState(0);
 	const current = previews[index];
-	if (!current) {
-		return null;
-	}
-	function move(step: number) {
-		setIndex((i) => (i + step + previews.length) % previews.length);
-	}
-	function openImage(event: MouseEvent<HTMLAnchorElement>) {
+	const move = useCallback(
+		(step: number) => {
+			setIndex((i) => (i + step + previews.length) % previews.length);
+		},
+		[previews.length],
+	);
+	const openImage = useCallback((event: MouseEvent<HTMLAnchorElement>) => {
 		if (
 			event.ctrlKey ||
 			event.metaKey ||
@@ -30,18 +36,24 @@ export function ProjectGallery({
 		event.preventDefault();
 		setIndex(Number(event.currentTarget.dataset.index));
 		dialog.current.showModal();
+	}, []);
+	const navigate = useCallback(
+		(event: KeyboardEvent<HTMLDialogElement>) => {
+			if (event.key === "ArrowLeft") {
+				move(-1);
+			}
+			if (event.key === "ArrowRight") {
+				move(1);
+			}
+		},
+		[move],
+	);
+	const close = useCallback(() => dialog.current?.close(), []);
+	const previous = useCallback(() => move(-1), [move]);
+	const next = useCallback(() => move(1), [move]);
+	if (!current) {
+		return null;
 	}
-	function navigate(event: KeyboardEvent<HTMLDialogElement>) {
-		if (event.key === "ArrowLeft") {
-			move(-1);
-		}
-		if (event.key === "ArrowRight") {
-			move(1);
-		}
-	}
-	const close = () => dialog.current?.close();
-	const previous = () => move(-1);
-	const next = () => move(1);
 	const control =
 		"grid size-11 shrink-0 cursor-pointer place-items-center rounded-full bg-white/10 hover:bg-white/20";
 	return (

@@ -13,8 +13,8 @@ export function SandboxStudy() {
 							Enterprise AI Sandbox
 						</h3>
 						<p className="mt-4 leading-relaxed text-text-primary/85">
-							An enterprise customer needed to see how our conversational AI
-							would work in their own workflow.
+							At Happyverse, I built a version of our conversational AI platform
+							around one enterprise customer’s workflow.
 						</p>
 					</div>
 					<dl className="grid gap-5 leading-relaxed text-text-primary/85">
@@ -23,9 +23,9 @@ export function SandboxStudy() {
 								Why a separate environment?
 							</dt>
 							<dd>
-								Customizing the shared product would have tied customer-specific
-								changes to the main platform. An isolated sandbox let me tailor
-								the entire experience for one customer.
+								A separate deployment let me customize the interface and
+								conversation flow for this customer without changing the
+								experience for everyone else.
 							</dd>
 						</div>
 						<div>

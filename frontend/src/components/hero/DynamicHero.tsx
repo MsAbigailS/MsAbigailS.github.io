@@ -57,9 +57,9 @@ export const DynamicHero = () => {
 						orientation="portrait"
 						finish="glossy"
 						cornerRadius={0.3}
-						size={desktop ? 0.94 : 0.8}
+						size={desktop ? 0.94 : 0.74}
 						anchor="center"
-						topInset={desktop ? 0 : 24}
+						topInset={desktop ? 0 : 14}
 						style={{ position: "absolute", inset: 0 }}
 						strapLength={0}
 						strapColor="#111111"

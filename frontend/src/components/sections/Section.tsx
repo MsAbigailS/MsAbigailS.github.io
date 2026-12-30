@@ -42,7 +42,8 @@ export const Section = (props: SectionProps) => (
 	>
 		<header className="grid gap-3">
 			<p className="tech-title flex items-center gap-4 text-xs text-accent after:h-px after:grow after:bg-text-primary/15">
-				{props.index && `${String(props.index).padStart(2, "0")} / `}
+				{props.index !== undefined &&
+					`${String(props.index).padStart(2, "0")} / `}
 				{props.subtitle}
 			</p>
 			<h2

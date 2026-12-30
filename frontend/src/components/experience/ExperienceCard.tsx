@@ -29,7 +29,7 @@ export const ExperienceCard = ({
 						key={role.start + role.title}
 						className="grid gap-x-5 gap-y-3 py-6 first:pt-0 last:pb-0 lg:grid-cols-[minmax(0,1fr)_10.5rem]"
 					>
-						{role.title && (
+						{role.title.length > 0 && (
 							<h4 className="text-lg font-semibold leading-tight text-accent">
 								{role.title}
 							</h4>

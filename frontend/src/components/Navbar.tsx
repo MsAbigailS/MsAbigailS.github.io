@@ -7,7 +7,6 @@ export const Navbar = () => {
 		<header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-2 border-b border-text-primary/15 bg-background-primary/95 backdrop-blur-md md:h-20">
 			<a
 				href={`#${sectionIds.About}`}
-				aria-label={name}
 				className="title flex min-h-11 items-center text-xl hover:text-accent sm:text-2xl"
 			>
 				<span className="sm:hidden">
@@ -15,6 +14,7 @@ export const Navbar = () => {
 						.split(" ")
 						.map((word) => word.charAt(0))
 						.join("")}
+					<span className="sr-only"> — {name}</span>
 				</span>
 				<span className="max-sm:hidden">{name}</span>
 			</a>

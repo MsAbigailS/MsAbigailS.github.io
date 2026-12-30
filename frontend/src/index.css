@@ -1,14 +1,14 @@
 @import "../styles/globals.css";
 
 @layer base {
-	@media (prefers-reduced-motion: no-preference) {
-		html {
-			scroll-behavior: smooth;
-		}
+	/* Reserve the sticky header for both fragment links and keyboard focus. */
+	html {
+		@apply scroll-pt-36 md:scroll-pt-40;
 	}
 
-	section[id] {
-		@apply scroll-mt-28 md:scroll-mt-24;
+	:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 3px;
 	}
 
 	body {

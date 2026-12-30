@@ -295,7 +295,7 @@ const AnimatedContent = (props: AnimatedContentProps) => {
 		<div
 			ref={ref}
 			{...divProps}
-			className={["invisible", props.className].filter(Boolean).join(" ")}
+			className={props.className}
 		>
 			{props.children}
 		</div>

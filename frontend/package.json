@@ -10,7 +10,7 @@
 		"start": "NODE_ENV=production bun src/index.ts",
 		"lint": "biome check --error-on-warnings --diagnostic-level=warn",
 		"build": "bun run build.ts",
-		"build:vite": "bun --bun vite build",
+		"build:vite": "bun --bun vite build && bun prerender.tsx",
 		"deploy": "bun run typecheck && bun run build:vite && bun --bun gh-pages -d dist-vite",
 		"preview:vite": "bun --bun vite preview",
 		"typecheck": "bun check",

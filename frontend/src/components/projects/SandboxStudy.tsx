@@ -34,7 +34,7 @@ export function SandboxStudy() {
 							</dt>
 							<dd>
 								I rebuilt the conversation flow end to end, created a dedicated
-								frontend and deployed the sandbox independently on Amazon ECS.
+								frontend and deployed the sandbox independently on AWS.
 							</dd>
 						</div>
 						<div className="border-t border-text-primary/15 pt-4">

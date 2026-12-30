@@ -6,35 +6,22 @@ export interface Project {
 	readonly highlights: string[];
 	readonly techstack: string[];
 	readonly repositoryUrl?: string;
-	readonly previews?: { file: string; alt: string }[];
+	readonly previews?: { file: string; alt: string; galleryOnly?: boolean }[];
 	readonly showcaseUrl?: string;
 }
 
 export const projects: Project[] = [
-	{
-		title: "MedMate",
-		previews: [
-			{ file: "MedMate3.jpg", alt: "Medication search" },
-			{ file: "MedMate10.jpg", alt: "Consultation summary and next steps" },
-			{ file: "MedMate13.jpg", alt: "Prescription list" },
-		],
-		summary:
-			"A mobile health journal for keeping track of prescriptions and conversations with doctors.",
-		status: "Completed",
-		context: "Axxess Hackathon",
-		highlights: [
-			"When RFID hardware failed, we switched to recording visits on a phone and generating summaries with GPT.",
-			"The React Native app translates care instructions into more than 40 languages and tracks prescriptions.",
-		],
-		techstack: ["React Native", "Python", "Flask", "GPT"],
-		showcaseUrl: "https://devpost.com/software/healai-v7o852",
-	},
 	{
 		title: "Redwood",
 		previews: [
 			{
 				file: "Redwood6.jpg",
 				alt: "Redwood’s interactive graph of related concepts extracted from a PDF",
+			},
+			{
+				file: "Redwood8.jpg",
+				alt: "Searching for a concept in the graph",
+				galleryOnly: true,
 			},
 		],
 		summary:
@@ -56,6 +43,24 @@ export const projects: Project[] = [
 		],
 		repositoryUrl: "https://github.com/hampster2018/HackPrinceton",
 		showcaseUrl: "https://devpost.com/software/redwood",
+	},
+	{
+		title: "MedMate",
+		previews: [
+			{ file: "MedMate3.jpg", alt: "Medication search" },
+			{ file: "MedMate10.jpg", alt: "Consultation summary and next steps" },
+			{ file: "MedMate13.jpg", alt: "Prescription list" },
+		],
+		summary:
+			"A mobile health journal for keeping track of prescriptions and conversations with doctors.",
+		status: "Completed",
+		context: "Axxess Hackathon",
+		highlights: [
+			"When RFID hardware failed, we switched to recording visits on a phone and generating summaries with GPT.",
+			"The React Native app translates care instructions into more than 40 languages and tracks prescriptions.",
+		],
+		techstack: ["React Native", "Python", "Flask", "GPT"],
+		showcaseUrl: "https://devpost.com/software/healai-v7o852",
 	},
 	{
 		title: "The Greenhouse Mission",

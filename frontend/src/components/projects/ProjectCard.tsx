@@ -8,6 +8,7 @@ import {
 import { Card } from "@/components/Card.tsx";
 import type { Project } from "@/data/Projects.ts";
 import { useAwards } from "@/hooks/useAwards.tsx";
+import { ProjectGallery } from "./ProjectGallery.tsx";
 
 export const ProjectCard = (props: { project: Project }) => {
 	const { awards } = useAwards();
@@ -23,24 +24,19 @@ export const ProjectCard = (props: { project: Project }) => {
 							aria-hidden="true"
 							className="size-2 rounded-full bg-current"
 						/>
-						{props.project.status}
+						{props.project.status === "Completed"
+							? "Prototype"
+							: props.project.status}
 					</span>
 					<span className="font-mono text-xs text-text-primary/80">
 						{props.project.context}
 					</span>
 				</header>
 				{props.project.previews !== undefined && (
-					<div className="flex aspect-[2/1] items-center justify-center gap-3 overflow-hidden rounded-xl bg-gradient-to-br from-[#35425b] to-[#171b23] p-3">
-						{props.project.previews.map((image) => (
-							<img
-								key={image.file}
-								loading="lazy"
-								className="h-full min-w-0 rounded-md object-contain shadow-lg"
-								src={`/${image.file}`}
-								alt={image.alt}
-							/>
-						))}
-					</div>
+					<ProjectGallery
+						title={props.project.title}
+						previews={props.project.previews}
+					/>
 				)}
 
 				<div>

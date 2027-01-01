@@ -17,7 +17,7 @@ export const me: Me = {
 	title: "Founding Engineer · Full‑Stack & Applied AI",
 	tag: "Let’s talk engineering",
 	elevator:
-		"As my team’s first full-time engineer, I built our B2B SaaS platform from scratch. Previously, I led AI engineering at Happyverse, where my custom enterprise sandbox secured $80K ARR.",
+		"As my team’s first full-time engineer, I built our B2B SaaS platform from scratch. Previously, I led AI engineering at Happyverse, where my enterprise sandbox took the company from $0 to $80K ARR.",
 	location: {
 		city: "San Francisco",
 		state: "CA",

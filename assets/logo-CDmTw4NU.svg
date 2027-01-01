@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Abigail Smith</title>
+  <rect width="64" height="64" rx="14" fill="#B3C7EF"/>
+  <path fill="#121316" fill-rule="evenodd" d="
+    M30 10 H36 L51 46 Q52 48 56 48 V52 H35 V48
+    Q42 48 40 44 L38.5 40 H22 L20 45 Q19 48 26 48 V52 H8 V48
+    Q12 48 14 44 Z
+    M24 35 H36.5 L30.5 19 Z"/>
+</svg>

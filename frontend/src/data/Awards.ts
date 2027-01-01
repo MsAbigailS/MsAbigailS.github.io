@@ -11,7 +11,7 @@ export const awards: Award[] = [
 		project: "MedMate",
 	},
 	{
-		name: "Runner-up",
+		name: "Finalist",
 		hackathon: "HackPrinceton 2023",
 		project: "Redwood",
 	},

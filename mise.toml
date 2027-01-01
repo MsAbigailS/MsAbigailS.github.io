@@ -38,7 +38,7 @@ run = "bun run build:vite"
 description = "Confirm and publish the portfolio to GitHub Pages"
 raw = true
 run = '''
-printf 'Deploy the current checkout to GitHub Pages (Y/N)? '
+printf 'Deploy the latest main branch to GitHub Pages (Y/N)? '
 if IFS= read -r answer; then
   case "$answer" in
     [Yy]) exec bun run deploy ;;

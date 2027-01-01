@@ -40,11 +40,12 @@ export function SandboxStudy() {
 						<div className="border-t border-text-primary/15 pt-4">
 							<dt className="sr-only">Outcome</dt>
 							<dd>
-								The sandbox secured{" "}
+								The sandbox was the first project to generate revenue for
+								Happyverse, bringing in{" "}
 								<strong className="whitespace-nowrap text-accent">
 									$80K ARR
-								</strong>{" "}
-								for Happyverse.
+								</strong>
+								.
 							</dd>
 						</div>
 					</dl>
